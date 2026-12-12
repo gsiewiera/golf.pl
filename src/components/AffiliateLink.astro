@@ -1,0 +1,16 @@
+---
+// Outbound link to a partner shop from src/data/affiliates.json.
+// Adds the partner's tracking parameters and marks the link as sponsored.
+import affiliates from '../data/affiliates.json';
+interface Partner { id: string; name: string; baseUrl: string; params: Record<string, string>; active: boolean }
+interface Props { partner: string; url?: string }
+const { partner, url } = Astro.props;
+const p = (affiliates.partners as Partner[]).find((x) => x.id === partner && x.active);
+let href = url ?? p?.baseUrl ?? '#';
+if (p) {
+  const target = new URL(href);
+  for (const [k, v] of Object.entries(p.params)) target.searchParams.set(k, v);
+  href = target.toString();
+}
+---
+<a href={href} rel={p ? 'sponsored nofollow noopener' : 'nofollow noopener'} target="_blank"><slot /></a>

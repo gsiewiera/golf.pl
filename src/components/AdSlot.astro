@@ -1,0 +1,59 @@
+---
+// Renders an ad slot defined in src/data/ads.json.
+// Campaigns are filtered by date in the browser too, so an expired ad
+// disappears even if the site was not rebuilt that day.
+import { u } from '../url';
+import ads from '../data/ads.json';
+
+interface Props { slot: keyof typeof ads.slots }
+interface Campaign {
+  id: string; slot: string; client: string; start: string; end: string; approved: boolean;
+  link: string; headline?: string; text?: string; image?: string; alt?: string;
+}
+const { slot } = Astro.props;
+const def = ads.slots[slot];
+const today = new Date().toISOString().slice(0, 10);
+const campaigns = (ads.campaigns as Campaign[]).filter((c) => c.slot === slot && c.approved && c.end >= today);
+const [w, h] = def.size.split('x').map(Number);
+---
+<aside class="ad" data-slot={slot} style={`--ad-w:${w}px; --ad-h:${h}px`} aria-label="Reklama">
+  <span class="ad-label">Reklama</span>
+  {campaigns.map((c) => (
+    <a class="ad-item" href={c.link} rel="sponsored noopener" target="_blank" data-start={c.start} data-end={c.end} data-campaign={c.id} hidden>
+      {c.image ? <img src={c.image} alt={c.alt ?? c.headline ?? c.client} width={w} height={h} loading="lazy" /> : (
+        <span class="ad-text"><strong>{c.headline}</strong>{c.text && <span>{c.text}</span>}<em>{c.client}</em></span>
+      )}
+    </a>
+  ))}
+  <a class="ad-house" href={u('/reklama/')}>
+    <strong>Tu może być Twoja reklama</strong>
+    <span>Dotrzyj do golfistów w całej Polsce. Sprawdź ofertę.</span>
+  </a>
+</aside>
+
+<script>
+  const today = new Date().toISOString().slice(0, 10);
+  for (const slot of document.querySelectorAll<HTMLElement>('.ad')) {
+    const live = [...slot.querySelectorAll<HTMLElement>('.ad-item')].filter((a) => a.dataset.start! <= today && a.dataset.end! >= today);
+    if (live.length) {
+      live[Math.floor(Math.random() * live.length)].hidden = false;
+      slot.querySelector<HTMLElement>('.ad-house')!.hidden = true;
+    }
+  }
+</script>
+
+<style>
+  .ad { position: relative; width: 100%; max-width: var(--ad-w); margin: 0 auto; }
+  .ad-label { display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+  .ad-item, .ad-house { display: flex; text-decoration: none; color: var(--ink); }
+  .ad-item img { width: 100%; height: auto; display: block; }
+  .ad-text, .ad-house { flex-direction: column; justify-content: center; gap: 4px; min-height: min(var(--ad-h), 250px);
+    border-top: 3px solid var(--red); padding: 18px; background: var(--paper-3); border: 1px solid var(--rule); width: 100%; }
+  .ad-text { display: flex; }
+  .ad-text strong, .ad-house strong { font-family: var(--serif); font-size: 1.25rem; line-height: 1.2; }
+  .ad-text em { font-style: normal; font-size: .8rem; color: var(--muted); }
+  .ad-house { min-height: 120px; }
+  .ad-house span { font-size: .9rem; color: var(--muted); }
+  .ad-house:hover strong { color: var(--red-dark); }
+  [hidden] { display: none !important; }
+</style>

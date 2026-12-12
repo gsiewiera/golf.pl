@@ -1,6 +1,7 @@
 ---
 import { u } from '../../url';
 import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import courses from '../../data/courses.json';
 const sorted = [...courses].sort((a, b) => a.name.localeCompare(b.name, 'pl'));
 const regions = [...new Set(courses.map((c) => c.region))].sort((a, b) => a.localeCompare(b, 'pl'));
@@ -25,6 +26,7 @@ const regions = [...new Set(courses.map((c) => c.region))].sort((a, b) => a.loca
         <option value="9">9 dołków</option>
       </select>
     </div>
+    <div class="top-ad"><AdSlot slot="courses-top" /></div>
     <p id="count" class="muted count"></p>
     <div class="list" id="list">
       {sorted.map((c) => (
@@ -65,6 +67,7 @@ const regions = [...new Set(courses.map((c) => c.region))].sort((a, b) => a.loca
 <style>
   .filters { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 8px; border-top: 3px solid var(--ink); padding-top: 16px; }
   .filters input, .filters select { flex: 1 1 220px; padding: 12px 14px; border: 1px solid var(--ink); border-radius: 0; font: inherit; min-width: 220px; background: var(--white); }
+  .top-ad { margin: 20px 0 8px; }
   .count { font-size: .9rem; }
   .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); column-gap: 32px; }
   .row { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-bottom: 1px solid var(--rule); padding: 16px 0; }

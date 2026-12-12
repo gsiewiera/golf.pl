@@ -1,6 +1,7 @@
 ---
 import { u } from '../url';
 import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
 import courses from '../data/courses.json';
 const byRegion = Object.entries(
   courses.reduce((acc, c) => ((acc[c.region] = (acc[c.region] ?? 0) + 1), acc), {} as Record<string, number>),
@@ -40,6 +41,7 @@ const gear = ['Nowe drivery na sezon 2027', 'Piłka do Twojej prędkości swingu
           <li><a href={u(`/pola/?region=${encodeURIComponent(r)}`)}>{r}</a><span>{n}</span></li>
         ))}
       </ul>
+      <div class="rail-ad"><AdSlot slot="home-rail" /></div>
     </aside>
   </section>
 
@@ -55,6 +57,8 @@ const gear = ['Nowe drivery na sezon 2027', 'Piłka do Twojej prędkości swingu
       ))}
     </div>
   </section>
+
+  <div class="wrap"><AdSlot slot="home-billboard" /></div>
 
   <section class="wrap section cols2">
     <div>
@@ -98,6 +102,7 @@ const gear = ['Nowe drivery na sezon 2027', 'Piłka do Twojej prędkości swingu
   .regions li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); padding: 10px 0; font-family: var(--serif); font-size: 1.2rem; }
   .regions a { text-decoration: none; }
   .regions span { font-family: var(--sans); font-weight: 700; color: var(--red); font-size: .95rem; }
+  .rail-ad { margin-top: 28px; }
   .cols4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 18px; }
   .pick { text-decoration: none; color: inherit; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
   .pick h3 { margin: 0 0 6px; font-size: 1.4rem; }

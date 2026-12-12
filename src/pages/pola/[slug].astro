@@ -1,6 +1,7 @@
 ---
 import { u } from '../../url';
 import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import courses from '../../data/courses.json';
 export function getStaticPaths() {
   return courses.map((c) => ({ params: { slug: c.slug }, props: { c } }));
@@ -44,6 +45,7 @@ const jsonLd = {
           <ul class="nearby">{nearby.map((n) => <li><a href={u(`/pola/${n.slug}/`)}>{n.name}</a>{n.town && <span class="muted">{n.town}</span>}</li>)}</ul>
         </>
       )}
+      <div class="rail-ad"><AdSlot slot="course-rail" /></div>
       <p class="rail-title spaced">Zagrałeś tu?</p>
       <p class="muted small">Wkrótce dodamy opinie golfistów. Masz poprawkę do danych pola? Napisz do nas przez stronę <a href={u('/o-nas/')}>O serwisie</a>.</p>
     </aside>
@@ -70,5 +72,6 @@ const jsonLd = {
   .nearby li { border-bottom: 1px solid var(--rule); padding: 10px 0; display: flex; flex-direction: column; }
   .nearby a { font-family: var(--serif); font-size: 1.15rem; text-decoration: none; font-weight: 700; }
   .nearby .muted { font-size: .85rem; }
+  .rail-ad { margin-top: 28px; }
   .small { font-size: .9rem; }
 </style>
