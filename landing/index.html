@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golf.pl · Strona w budowie</title>
+<meta name="description" content="Golf.pl: magazyn o polskim golfie. Już wkrótce pola golfowe, turnieje, porady i sprzęt.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #FBFAF7; --ink: #161616; --muted: #5C5C5C; --red: #B3261E; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; }
+  main { flex: 1; max-width: 920px; width: 100%; margin: 0 auto; padding: 40px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .logo { font-family: Newsreader, Georgia, serif; font-weight: 700; font-size: clamp(3.5rem, 12vw, 6rem); letter-spacing: -3px; line-height: 1; margin: 0; }
+  .rule { width: 100%; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); height: 6px; margin: 18px 0 8px; }
+  .kicker { color: var(--red); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; margin: 10px 0 0; }
+  h1 { font-family: Newsreader, Georgia, serif; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.05; margin: 10px 0 12px; }
+  p.lead { font-family: Newsreader, Georgia, serif; font-size: 1.25rem; color: #3B3B3B; max-width: 620px; margin: 0; }
+  svg { width: 100%; max-width: 760px; height: auto; margin: 28px 0 8px; }
+  .ball { animation: putt 6s cubic-bezier(.25,.6,.35,1) infinite; }
+  @keyframes putt {
+    0% { transform: translateX(0); }
+    55% { transform: translateX(478px); }
+    62% { transform: translateX(470px); }
+    100% { transform: translateX(470px); }
+  }
+  .caption { font-size: .9rem; color: var(--muted); margin: 0; }
+  footer { border-top: 3px solid var(--ink); max-width: 920px; width: calc(100% - 48px); margin: 0 auto 32px; padding-top: 14px; font-size: .85rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  @media (prefers-reduced-motion: reduce) { .ball { animation: none; transform: translateX(470px); } }
+</style>
+</head>
+<body>
+<main>
+  <p class="logo">golf.pl</p>
+  <div class="rule"></div>
+  <p class="kicker">Strona w budowie</p>
+  <h1>Kosimy greeny, grabimy bunkry</h1>
+  <p class="lead">Już wkrótce: wszystkie pola golfowe w Polsce, kalendarz turniejów, porady dla początkujących i nowości sprzętowe.</p>
+
+  <svg viewBox="0 0 760 300" role="img" aria-label="Piłka golfowa toczy się po greenie i zatrzymuje tuż przed dołkiem">
+    <rect width="760" height="300" fill="#E4E1D8"/>
+    <path d="M0 190 C150 150 300 215 470 175 S690 140 760 160 L760 300 L0 300 Z" fill="#C9D3C2"/>
+    <ellipse cx="560" cy="232" rx="250" ry="52" fill="#AFC0A6"/>
+    <ellipse cx="560" cy="232" rx="200" ry="38" fill="#93AC88"/>
+    <!-- cup and flag -->
+    <ellipse cx="600" cy="236" rx="15" ry="5" fill="#161616"/>
+    <line x1="600" y1="96" x2="600" y2="236" stroke="#161616" stroke-width="4"/>
+    <path d="M600 96 L660 116 L600 136 Z" fill="#B3261E"/>
+    <!-- mower on the fringe -->
+    <g transform="translate(70 206)">
+      <rect x="0" y="0" width="64" height="26" rx="4" fill="#161616"/>
+      <rect x="10" y="-14" width="38" height="16" rx="3" fill="#B3261E"/>
+      <line x1="58" y1="-2" x2="86" y2="-40" stroke="#161616" stroke-width="4"/>
+      <line x1="78" y1="-42" x2="96" y2="-36" stroke="#161616" stroke-width="4"/>
+      <circle cx="12" cy="28" r="8" fill="#3B3B3B"/><circle cx="52" cy="28" r="8" fill="#3B3B3B"/>
+    </g>
+    <!-- rake in the bunker -->
+    <ellipse cx="300" cy="268" rx="70" ry="16" fill="#E9DDBF"/>
+    <line x1="262" y1="230" x2="320" y2="268" stroke="#161616" stroke-width="3"/>
+    <line x1="308" y1="276" x2="334" y2="258" stroke="#161616" stroke-width="5"/>
+    <!-- ball -->
+    <g class="ball"><circle cx="112" cy="230" r="9" fill="#FBFAF7" stroke="#161616" stroke-width="2"/></g>
+  </svg>
+  <p class="caption">Prawie wpadło. Startujemy w sezonie 2027.</p>
+</main>
+<footer><span>golf.pl · magazyn o polskim golfie</span><span>Reklama i współpraca: wkrótce</span></footer>
+</body>
+</html>

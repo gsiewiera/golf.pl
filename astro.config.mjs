@@ -1,11 +1,16 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// SITE_URL and BASE_PATH let the same code build for the GitHub Pages preview
-// (https://gsiewiera.github.io/golf.pl/) and for the final domain (https://golf.pl/).
+// While the portal is being built it lives under www.golf.pl/test/ and the
+// root shows an "under construction" page (landing/). To launch, set
+// BASE_PATH to "/" (or change the default below) and remove the landing copy
+// from the build script in package.json.
+const base = process.env.BASE_PATH ?? '/test/';
+
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://golf.pl',
-  base: process.env.BASE_PATH ?? '/',
+  site: process.env.SITE_URL ?? 'https://www.golf.pl',
+  base,
+  outDir: base === '/' ? './dist' : `./dist${base}`,
   trailingSlash: 'always',
   integrations: [sitemap()],
 });

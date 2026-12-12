@@ -9,3 +9,10 @@ Statyczny serwis w Astro, hostowany na Cloudflare Workers (static assets, `wrang
 - Linki wewnętrzne zawsze przez `u()` z `src/url.ts`.
 - Sprawdź `npm run build` przed commitem.
 - Bez zgody właściciela nie publikuj reklam i nie wysyłaj niczego na zewnątrz.
+
+## Tryb testowy (przed startem)
+
+Cały portal jest budowany pod `/test/` (`www.golf.pl/test/`, z `noindex`). Strona główna domeny to
+plansza „Strona w budowie” z katalogu `landing/`, kopiowana do `dist/` przez `npm run build`.
+Start portalu: w `astro.config.mjs` ustaw domyślny `BASE_PATH` na `/`, a z `package.json` usuń kopiowanie `landing/`.
+Nie rób tego bez zgody właściciela.
