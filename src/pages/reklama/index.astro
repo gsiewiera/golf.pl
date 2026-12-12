@@ -2,9 +2,15 @@
 import Base from '../../layouts/Base.astro';
 ---
 <Base title="Reklama i współpraca" description="Golf.pl dociera do golfistów, początkujących i turystów golfowych w Polsce. Zapraszamy kluby, sklepy, marki sprzętowe i biura podróży.">
-  <section class="section wrap">
+  <section class="wrap section narrow">
+    <p class="kicker">Dla partnerów</p>
     <h1>Reklama i współpraca</h1>
     <p class="lead">Golf.pl dociera do golfistów, początkujących i turystów golfowych w Polsce. Zapraszamy kluby, sklepy, marki sprzętowe i biura podróży.</p>
-    <p class="card">Ta sekcja startuje wkrótce. Cennik i formularz kontaktowy będą dostępne wkrótce.</p>
+    <div class="note">Cennik i formularz kontaktowy będą dostępne wkrótce.</div>
   </section>
 </Base>
+
+<style>
+  .narrow { max-width: 820px; }
+  .note { margin-top: 28px; }
+</style>

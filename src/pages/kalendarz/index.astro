@@ -1,10 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="Kalendarz turniejów golfowych" description="Mistrzostwa Polski, turnieje PZG i największe turnieje klubowe w jednym kalendarzu, z wynikami po zakończeniu.">
-  <section class="section wrap">
+<Base title="Kalendarz turniejów golfowych" description="Mistrzostwa Polski, turnieje PZG i najważniejsze turnieje klubowe w jednym kalendarzu, z wynikami po zakończeniu.">
+  <section class="wrap section narrow">
+    <p class="kicker">Turnieje</p>
     <h1>Kalendarz turniejów golfowych</h1>
-    <p class="lead">Mistrzostwa Polski, turnieje PZG i największe turnieje klubowe w jednym kalendarzu, z wynikami po zakończeniu.</p>
-    <p class="card">Ta sekcja startuje wkrótce. Pierwsze terminy sezonu 2027 pojawią się tu niebawem.</p>
+    <p class="lead">Mistrzostwa Polski, turnieje PZG i najważniejsze turnieje klubowe w jednym kalendarzu, z wynikami po zakończeniu.</p>
+    <div class="note">Terminy sezonu 2027 dodamy, gdy Polski Związek Golfa i kluby je opublikują.</div>
   </section>
 </Base>
+
+<style>
+  .narrow { max-width: 820px; }
+  .note { margin-top: 28px; }
+</style>

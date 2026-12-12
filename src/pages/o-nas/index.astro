@@ -1,10 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="O serwisie" description="Golf.pl to niezależny portal o polskim golfie, tworzony przez golfistę z 30-letnim stażem.">
-  <section class="section wrap">
+<Base title="O serwisie" description="Golf.pl to niezależny magazyn o polskim golfie, tworzony przez golfistę z 30-letnim stażem.">
+  <section class="wrap section narrow">
+    <p class="kicker">Redakcja</p>
     <h1>O serwisie</h1>
-    <p class="lead">Golf.pl to niezależny portal o polskim golfie, tworzony przez golfistę z 30-letnim stażem.</p>
-    <p class="card">Ta sekcja startuje wkrótce. Masz uwagi do danych o polu? Wkrótce dodamy formularz zgłoszeń.</p>
+    <p class="lead">Golf.pl to niezależny magazyn o polskim golfie, tworzony przez golfistę z 30-letnim stażem.</p>
+    <div class="note">Masz uwagi do danych o polu? Wkrótce dodamy formularz zgłoszeń.</div>
   </section>
 </Base>
+
+<style>
+  .narrow { max-width: 820px; }
+  .note { margin-top: 28px; }
+</style>

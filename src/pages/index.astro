@@ -2,61 +2,111 @@
 import { u } from '../url';
 import Base from '../layouts/Base.astro';
 import courses from '../data/courses.json';
-const regions = new Set(courses.map((c) => c.region));
-const featured = ['sand-valley', 'postolowo', 'krakow-valley', 'modry-las', 'mazury', 'first-warsaw'].map((s) => courses.find((c) => c.slug === s)).filter(Boolean);
-const sections = [
-  { href: '/pola/', title: 'Pola golfowe', text: `${courses.length} pól w ${regions.size} województwach. Gdzie zagrać, ile dołków, jak dojechać.` },
-  { href: '/kalendarz/', title: 'Kalendarz turniejów', text: 'Mistrzostwa Polski, turnieje PZG i największe turnieje klubowe. Z wynikami.' },
-  { href: '/porady/', title: 'Porady', text: 'Chwyt, ustawienie, dystans, gra krótka i etykieta. Dla początkujących i nie tylko.' },
-  { href: '/sprzet/', title: 'Nowości sprzętowe', text: 'Nowe drivery, żelaza, piłki i gadżety. Codziennie świeże informacje ze świata.' },
+const byRegion = Object.entries(
+  courses.reduce((acc, c) => ((acc[c.region] = (acc[c.region] ?? 0) + 1), acc), {} as Record<string, number>),
+).sort((a, b) => b[1] - a[1]);
+const weekly = courses.find((c) => c.slug === 'postolowo')!;
+const picks = ['sand-valley', 'krakow-valley', 'modry-las', 'mazury'].map((s) => courses.find((c) => c.slug === s)!);
+const tips = [
+  'Jak trzymać kij golfowy: trzy chwyty i jeden częsty błąd',
+  'Ustawienie do piłki w czterech krokach',
+  'Jak wydłużyć drive bez siłowania się',
+  'Zielona karta: jak zacząć grać w Polsce',
 ];
+const gear = ['Nowe drivery na sezon 2027', 'Piłka do Twojej prędkości swingu', 'Dalmierze i zegarki GPS', 'Hybryda zamiast długich żelaz?'];
 ---
 <Base title="Golf.pl">
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Polski golf w jednym miejscu</p>
-      <h1>Gdzie zagrać, jak grać lepiej i co nowego w golfie</h1>
-      <p class="lead">Katalog wszystkich pól golfowych w Polsce, kalendarz turniejów, porady dla początkujących i nowości sprzętowe. Dla golfistów, tych, którzy dopiero zaczynają, i tych, którzy szukają pola na wyjazd.</p>
-      <div class="hero-cta">
-        <a class="btn" href={u("/pola/")}>Znajdź pole golfowe</a>
-        <a class="btn ghost" href={u("/porady/")}>Zacznij grać w golfa</a>
-      </div>
-    </div>
+  <section class="wrap top">
+    <article class="lead-story">
+      <a href={u('/pola/')} class="plain">
+        <svg class="art" viewBox="0 0 800 420" role="img" aria-label="Ilustracja: pole golfowe z flagą na greenie">
+          <rect width="800" height="420" fill="#E4E1D8" />
+          <path d="M0 260 C160 200 300 300 480 240 S720 180 800 210 L800 420 L0 420 Z" fill="#C9D3C2" />
+          <path d="M0 320 C200 280 420 360 800 300 L800 420 L0 420 Z" fill="#AFC0A6" />
+          <ellipse cx="560" cy="250" rx="110" ry="30" fill="#93AC88" />
+          <line x1="570" y1="120" x2="570" y2="250" stroke="#161616" stroke-width="4" />
+          <path d="M570 120 L625 138 L570 156 Z" fill="#B3261E" />
+          <circle cx="250" cy="350" r="9" fill="#FBFAF7" stroke="#161616" stroke-width="2" />
+        </svg>
+        <p class="kicker">Przewodnik · Pola golfowe</p>
+        <h1>{courses.length} pól golfowych w Polsce: gdzie zagrać w każdym regionie</h1>
+        <p class="lead">Od linksów nad Bałtykiem po pola pod Krakowem i Wrocławiem. Sprawdź, ile dołków ma pole, gdzie leży i czy przyjmie Cię bez handicapu.</p>
+      </a>
+    </article>
+    <aside class="rail">
+      <p class="rail-title">Pola według regionu</p>
+      <ul class="regions">
+        {byRegion.map(([r, n]) => (
+          <li><a href={u(`/pola/?region=${encodeURIComponent(r)}`)}>{r}</a><span>{n}</span></li>
+        ))}
+      </ul>
+    </aside>
   </section>
 
-  <section class="section wrap">
-    <div class="grid">
-      {sections.map((s) => (
-        <a class="card tile" href={u(s.href)}>
-          <h2>{s.title}</h2>
-          <p class="muted">{s.text}</p>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section class="section wrap">
-    <h2>Pola, które warto znać</h2>
-    <div class="grid">
-      {featured.map((c) => (
-        <a class="card tile" href={u(`/pola/${c.slug}/`)}>
-          <span class="badge">{c.region}</span>
+  <section class="wrap section">
+    <div class="section-head"><h2>Warto zagrać</h2><a href={u('/pola/')}>Wszystkie pola →</a></div>
+    <div class="cols4">
+      {picks.map((c) => (
+        <a class="pick" href={u(`/pola/${c.slug}/`)}>
+          <p class="kicker">{c.region}</p>
           <h3>{c.name}</h3>
-          <p class="muted">{c.town}{c.holes && ` · ${c.holes} dołków`}{c.par && ` · par ${c.par}`}</p>
+          <p class="muted">{c.town} · {c.holes} dołków{c.par && ` · par ${c.par}`}</p>
         </a>
       ))}
     </div>
-    <p><a href={u("/pola/")}>Zobacz wszystkie pola →</a></p>
+  </section>
+
+  <section class="wrap section cols2">
+    <div>
+      <div class="section-head"><h2>Pole tygodnia</h2></div>
+      <p class="kicker spaced">{weekly.region}</p>
+      <h3 class="big"><a href={u(`/pola/${weekly.slug}/`)} class="plain">{weekly.name}</a></h3>
+      <p class="muted">{weekly.town} · {weekly.holes} dołków · par {weekly.par}</p>
+      <p>{weekly.description}</p>
+      <a class="btn" href={u(`/pola/${weekly.slug}/`)}>Zobacz pole</a>
+    </div>
+    <div>
+      <div class="section-head"><h2>Kalendarz turniejów</h2><a href={u('/kalendarz/')}>Kalendarz →</a></div>
+      <p class="spaced">Terminy sezonu 2027 dodamy, gdy Polski Związek Golfa i kluby je opublikują. Po każdym turnieju pojawią się tu wyniki.</p>
+    </div>
+  </section>
+
+  <section class="wrap section cols2">
+    <div>
+      <div class="section-head"><h2>Porady</h2><a href={u('/porady/')}>Porady →</a></div>
+      <ul class="headlines">{tips.map((t) => <li><span class="soon">Wkrótce</span>{t}</li>)}</ul>
+    </div>
+    <div>
+      <div class="section-head"><h2>Sprzęt</h2><a href={u('/sprzet/')}>Sprzęt →</a></div>
+      <ul class="headlines">{gear.map((t) => <li><span class="soon">Wkrótce</span>{t}</li>)}</ul>
+    </div>
   </section>
 </Base>
 
 <style>
-  .hero { background: linear-gradient(135deg, var(--green-900), var(--green-700)); color: var(--white); padding: 72px 0 64px; }
-  .hero h1 { color: var(--white); max-width: 780px; }
-  .eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: .8rem; color: #9fd3b0; font-weight: 700; margin: 0 0 8px; }
-  .lead { font-size: 1.15rem; max-width: 680px; color: #e2efe6; }
-  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-  .tile { text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
-  .tile:hover { border-color: var(--green-500); transform: translateY(-2px); }
-  .tile h2, .tile h3 { margin: 8px 0 4px; }
+  .top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; padding-top: 32px; }
+  @media (max-width: 860px) { .top { grid-template-columns: 1fr; } }
+  .plain { text-decoration: none; color: inherit; }
+  .plain:hover h1, .plain:hover { color: var(--red-dark); }
+  .art { display: block; width: 100%; height: auto; margin-bottom: 18px; }
+  .lead-story h1 { margin: 0; }
+  .lead-story .lead { margin-top: 14px; }
+  .rail { border-left: 1px solid var(--rule); padding-left: 28px; }
+  @media (max-width: 860px) { .rail { border-left: 0; padding-left: 0; border-top: 3px solid var(--ink); padding-top: 12px; } }
+  .rail-title { margin: 0 0 6px; font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; }
+  .regions { list-style: none; margin: 0; padding: 0; }
+  .regions li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); padding: 10px 0; font-family: var(--serif); font-size: 1.2rem; }
+  .regions a { text-decoration: none; }
+  .regions span { font-family: var(--sans); font-weight: 700; color: var(--red); font-size: .95rem; }
+  .cols4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 18px; }
+  .pick { text-decoration: none; color: inherit; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+  .pick h3 { margin: 0 0 6px; font-size: 1.4rem; }
+  .pick:hover h3 { color: var(--red-dark); }
+  .pick p { margin: 0; }
+  .cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+  .spaced { margin-top: 16px; }
+  h3.big { font-size: 1.9rem; margin: 0 0 4px; }
+  .headlines { list-style: none; margin: 0; padding: 0; }
+  .headlines li { border-bottom: 1px solid var(--rule); padding: 14px 0; font-family: var(--serif); font-size: 1.25rem; line-height: 1.25; }
+  .soon { display: block; font-family: var(--sans); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
 </style>

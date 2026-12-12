@@ -8,6 +8,13 @@ export function getStaticPaths() {
 const { c } = Astro.props;
 const nearby = courses.filter((x) => x.region === c.region && x.slug !== c.slug);
 const mapQuery = encodeURIComponent(c.address ?? `${c.name} ${c.town ?? ''}`);
+const site = c.website?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const facts = [
+  { label: 'Dołki', value: c.holes },
+  { label: 'Par', value: c.par },
+  { label: 'Miejscowość', value: c.town },
+  { label: 'Adres', value: c.address },
+];
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'GolfCourse', name: c.name, description: c.description,
   address: { '@type': 'PostalAddress', streetAddress: c.address ?? undefined, addressLocality: c.town ?? undefined, addressRegion: c.region, addressCountry: 'PL' },
@@ -15,36 +22,53 @@ const jsonLd = {
 };
 ---
 <Base title={`${c.name}: pole golfowe, ${c.town ?? c.region}`} description={`${c.name} (${c.town ?? c.region}). ${c.description}`} jsonLd={jsonLd}>
-  <section class="section wrap">
-    <p><a href={u("/pola/")}>← Wszystkie pola</a></p>
-    <span class="badge">{c.region}</span>
-    <h1>{c.name}</h1>
-    <p class="lead">{c.description}</p>
-    <dl class="facts card">
-      <div><dt>Miejscowość</dt><dd>{c.town ?? '–'}</dd></div>
-      <div><dt>Adres</dt><dd>{c.address ?? '–'}</dd></div>
-      <div><dt>Dołki</dt><dd>{c.holes ?? '–'}</dd></div>
-      <div><dt>Par</dt><dd>{c.par ?? '–'}</dd></div>
-      <div><dt>Strona klubu</dt><dd>{c.website ? <a href={c.website} rel="nofollow noopener" target="_blank">{c.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a> : '–'}</dd></div>
-    </dl>
-    <p>
-      <a class="btn" href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener">Pokaż na mapie</a>
-    </p>
-    {!c.verified && <p class="note">Część danych o tym polu jest jeszcze weryfikowana. Przed wizytą sprawdź szczegóły bezpośrednio w klubie.</p>}
-    {nearby.length > 0 && (
-      <>
-        <h2>Inne pola w województwie {c.region}</h2>
-        <ul class="nearby">{nearby.map((n) => <li><a href={u(`/pola/${n.slug}/`)}>{n.name}</a>{n.town && <span class="muted"> · {n.town}</span>}</li>)}</ul>
-      </>
-    )}
-  </section>
+  <div class="wrap layout">
+    <article class="main">
+      <p class="crumbs"><a href={u('/pola/')}>Pola golfowe</a> / {c.region}</p>
+      <p class="kicker">Pole golfowe · {c.region}</p>
+      <h1>{c.name}</h1>
+      <p class="lead">{c.description}</p>
+      <dl class="facts">
+        {facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value ?? '–'}</dd></div>)}
+      </dl>
+      {!c.verified && <p class="note">Część danych o tym polu jest jeszcze weryfikowana. Przed wizytą sprawdź szczegóły bezpośrednio w klubie.</p>}
+      <p class="actions">
+        <a class="btn" href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener">Pokaż na mapie</a>
+        {c.website && <a class="link" href={c.website} rel="nofollow noopener" target="_blank">Strona klubu: {site} ↗</a>}
+      </p>
+    </article>
+    <aside class="rail">
+      {nearby.length > 0 && (
+        <>
+          <p class="rail-title">Inne pola: {c.region}</p>
+          <ul class="nearby">{nearby.map((n) => <li><a href={u(`/pola/${n.slug}/`)}>{n.name}</a>{n.town && <span class="muted">{n.town}</span>}</li>)}</ul>
+        </>
+      )}
+      <p class="rail-title spaced">Zagrałeś tu?</p>
+      <p class="muted small">Wkrótce dodamy opinie golfistów. Masz poprawkę do danych pola? Napisz do nas przez stronę <a href={u('/o-nas/')}>O serwisie</a>.</p>
+    </aside>
+  </div>
 </Base>
 
 <style>
-  .lead { font-size: 1.15rem; max-width: 760px; }
-  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin: 24px 0; }
-  .facts dt { font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
-  .facts dd { margin: 2px 0 0; font-weight: 600; }
-  .note { background: var(--sand); padding: 12px 16px; border-radius: 8px; }
-  .nearby { padding-left: 20px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; padding-top: 32px; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+  .crumbs { font-size: .85rem; color: var(--muted); margin: 0 0 18px; }
+  .crumbs a { color: var(--muted); }
+  .main .lead { margin: 0 0 28px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; border-top: 3px solid var(--ink); margin: 0 0 24px; }
+  .facts div { border-bottom: 1px solid var(--rule); padding: 14px 16px 14px 0; }
+  .facts dt { font-size: .72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
+  .facts dd { margin: 4px 0 0; font-family: var(--serif); font-size: 1.35rem; line-height: 1.2; }
+  .actions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+  .link { font-weight: 600; }
+  .rail { border-left: 1px solid var(--rule); padding-left: 28px; }
+  @media (max-width: 860px) { .rail { border-left: 0; padding-left: 0; } }
+  .rail-title { margin: 0 0 6px; font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; border-top: 3px solid var(--ink); padding-top: 10px; }
+  .spaced { margin-top: 28px; }
+  .nearby { list-style: none; margin: 0; padding: 0; }
+  .nearby li { border-bottom: 1px solid var(--rule); padding: 10px 0; display: flex; flex-direction: column; }
+  .nearby a { font-family: var(--serif); font-size: 1.15rem; text-decoration: none; font-weight: 700; }
+  .nearby .muted { font-size: .85rem; }
+  .small { font-size: .9rem; }
 </style>
