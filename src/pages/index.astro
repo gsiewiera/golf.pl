@@ -1,0 +1,62 @@
+---
+import { u } from '../url';
+import Base from '../layouts/Base.astro';
+import courses from '../data/courses.json';
+const regions = new Set(courses.map((c) => c.region));
+const featured = ['sand-valley', 'postolowo', 'krakow-valley', 'modry-las', 'mazury', 'first-warsaw'].map((s) => courses.find((c) => c.slug === s)).filter(Boolean);
+const sections = [
+  { href: '/pola/', title: 'Pola golfowe', text: `${courses.length} pól w ${regions.size} województwach. Gdzie zagrać, ile dołków, jak dojechać.` },
+  { href: '/kalendarz/', title: 'Kalendarz turniejów', text: 'Mistrzostwa Polski, turnieje PZG i największe turnieje klubowe. Z wynikami.' },
+  { href: '/porady/', title: 'Porady', text: 'Chwyt, ustawienie, dystans, gra krótka i etykieta. Dla początkujących i nie tylko.' },
+  { href: '/sprzet/', title: 'Nowości sprzętowe', text: 'Nowe drivery, żelaza, piłki i gadżety. Codziennie świeże informacje ze świata.' },
+];
+---
+<Base title="Golf.pl">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Polski golf w jednym miejscu</p>
+      <h1>Gdzie zagrać, jak grać lepiej i co nowego w golfie</h1>
+      <p class="lead">Katalog wszystkich pól golfowych w Polsce, kalendarz turniejów, porady dla początkujących i nowości sprzętowe. Dla golfistów, tych, którzy dopiero zaczynają, i tych, którzy szukają pola na wyjazd.</p>
+      <div class="hero-cta">
+        <a class="btn" href={u("/pola/")}>Znajdź pole golfowe</a>
+        <a class="btn ghost" href={u("/porady/")}>Zacznij grać w golfa</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="grid">
+      {sections.map((s) => (
+        <a class="card tile" href={u(s.href)}>
+          <h2>{s.title}</h2>
+          <p class="muted">{s.text}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>Pola, które warto znać</h2>
+    <div class="grid">
+      {featured.map((c) => (
+        <a class="card tile" href={u(`/pola/${c.slug}/`)}>
+          <span class="badge">{c.region}</span>
+          <h3>{c.name}</h3>
+          <p class="muted">{c.town}{c.holes && ` · ${c.holes} dołków`}{c.par && ` · par ${c.par}`}</p>
+        </a>
+      ))}
+    </div>
+    <p><a href={u("/pola/")}>Zobacz wszystkie pola →</a></p>
+  </section>
+</Base>
+
+<style>
+  .hero { background: linear-gradient(135deg, var(--green-900), var(--green-700)); color: var(--white); padding: 72px 0 64px; }
+  .hero h1 { color: var(--white); max-width: 780px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: .8rem; color: #9fd3b0; font-weight: 700; margin: 0 0 8px; }
+  .lead { font-size: 1.15rem; max-width: 680px; color: #e2efe6; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .tile { text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+  .tile:hover { border-color: var(--green-500); transform: translateY(-2px); }
+  .tile h2, .tile h3 { margin: 8px 0 4px; }
+</style>

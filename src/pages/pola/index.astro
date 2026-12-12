@@ -1,0 +1,69 @@
+---
+import { u } from '../../url';
+import Base from '../../layouts/Base.astro';
+import courses from '../../data/courses.json';
+const sorted = [...courses].sort((a, b) => a.name.localeCompare(b.name, 'pl'));
+const regions = [...new Set(courses.map((c) => c.region))].sort((a, b) => a.localeCompare(b, 'pl'));
+---
+<Base title="Pola golfowe w Polsce" description={`Katalog ${courses.length} pól golfowych w Polsce: lokalizacja, liczba dołków, par i strona klubu. Filtruj po województwie.`}>
+  <section class="section wrap">
+    <h1>Pola golfowe w Polsce</h1>
+    <p class="muted">{courses.length} pól i klubów w {regions.length} województwach. Wybierz region albo wpisz nazwę lub miasto.</p>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Szukaj: nazwa lub miasto" aria-label="Szukaj pola" />
+      <select id="region" aria-label="Województwo">
+        <option value="">Wszystkie województwa</option>
+        {regions.map((r) => <option value={r}>{r}</option>)}
+      </select>
+      <select id="holes" aria-label="Liczba dołków">
+        <option value="">Dowolna liczba dołków</option>
+        <option value="18">18 dołków i więcej</option>
+        <option value="9">9 dołków</option>
+      </select>
+    </div>
+    <p id="count" class="muted"></p>
+    <div class="grid" id="list">
+      {sorted.map((c) => (
+        <a class="card course" href={u(`/pola/${c.slug}/`)} data-region={c.region} data-holes={c.holes ?? ''} data-text={`${c.name} ${c.town ?? ''}`.toLowerCase()}>
+          <span class="badge">{c.region}</span>
+          <h2>{c.name}</h2>
+          <p class="muted">{c.town ?? 'Lokalizacja do uzupełnienia'}</p>
+          <p class="meta">{c.holes ? `${c.holes} dołków` : 'Liczba dołków do uzupełnienia'}{c.par && ` · par ${c.par}`}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <script>
+    const q = document.getElementById('q') as HTMLInputElement;
+    const region = document.getElementById('region') as HTMLSelectElement;
+    const holes = document.getElementById('holes') as HTMLSelectElement;
+    const count = document.getElementById('count')!;
+    const cards = [...document.querySelectorAll<HTMLElement>('#list .course')];
+    function apply() {
+      const text = q.value.trim().toLowerCase();
+      let n = 0;
+      for (const el of cards) {
+        const h = el.dataset.holes ?? '';
+        const first = parseInt(h, 10) || 0;
+        const okHoles = !holes.value || (holes.value === '9' ? first === 9 : first >= 18);
+        const ok = (!region.value || el.dataset.region === region.value) && (!text || el.dataset.text!.includes(text)) && okHoles;
+        el.hidden = !ok;
+        if (ok) n++;
+      }
+      count.textContent = `Pokazuję ${n} z ${cards.length}`;
+    }
+    [q, region, holes].forEach((el) => el.addEventListener('input', apply));
+    apply();
+  </script>
+</Base>
+
+<style>
+  .filters { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 8px; }
+  .filters input, .filters select { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; min-width: 220px; }
+  .course { text-decoration: none; color: inherit; }
+  .course:hover { border-color: var(--green-500); }
+  .course h2 { font-size: 1.15rem; margin: 10px 0 2px; }
+  .course p { margin: 2px 0; }
+  .meta { font-weight: 600; color: var(--green-700); }
+  [hidden] { display: none !important; }
+</style>

@@ -1,0 +1,50 @@
+---
+import { u } from '../../url';
+import Base from '../../layouts/Base.astro';
+import courses from '../../data/courses.json';
+export function getStaticPaths() {
+  return courses.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const nearby = courses.filter((x) => x.region === c.region && x.slug !== c.slug);
+const mapQuery = encodeURIComponent(c.address ?? `${c.name} ${c.town ?? ''}`);
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'GolfCourse', name: c.name, description: c.description,
+  address: { '@type': 'PostalAddress', streetAddress: c.address ?? undefined, addressLocality: c.town ?? undefined, addressRegion: c.region, addressCountry: 'PL' },
+  url: c.website ?? undefined,
+};
+---
+<Base title={`${c.name}: pole golfowe, ${c.town ?? c.region}`} description={`${c.name} (${c.town ?? c.region}). ${c.description}`} jsonLd={jsonLd}>
+  <section class="section wrap">
+    <p><a href={u("/pola/")}>← Wszystkie pola</a></p>
+    <span class="badge">{c.region}</span>
+    <h1>{c.name}</h1>
+    <p class="lead">{c.description}</p>
+    <dl class="facts card">
+      <div><dt>Miejscowość</dt><dd>{c.town ?? '–'}</dd></div>
+      <div><dt>Adres</dt><dd>{c.address ?? '–'}</dd></div>
+      <div><dt>Dołki</dt><dd>{c.holes ?? '–'}</dd></div>
+      <div><dt>Par</dt><dd>{c.par ?? '–'}</dd></div>
+      <div><dt>Strona klubu</dt><dd>{c.website ? <a href={c.website} rel="nofollow noopener" target="_blank">{c.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a> : '–'}</dd></div>
+    </dl>
+    <p>
+      <a class="btn" href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener">Pokaż na mapie</a>
+    </p>
+    {!c.verified && <p class="note">Część danych o tym polu jest jeszcze weryfikowana. Przed wizytą sprawdź szczegóły bezpośrednio w klubie.</p>}
+    {nearby.length > 0 && (
+      <>
+        <h2>Inne pola w województwie {c.region}</h2>
+        <ul class="nearby">{nearby.map((n) => <li><a href={u(`/pola/${n.slug}/`)}>{n.name}</a>{n.town && <span class="muted"> · {n.town}</span>}</li>)}</ul>
+      </>
+    )}
+  </section>
+</Base>
+
+<style>
+  .lead { font-size: 1.15rem; max-width: 760px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin: 24px 0; }
+  .facts dt { font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+  .facts dd { margin: 2px 0 0; font-weight: 600; }
+  .note { background: var(--sand); padding: 12px 16px; border-radius: 8px; }
+  .nearby { padding-left: 20px; }
+</style>
