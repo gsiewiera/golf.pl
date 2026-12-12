@@ -1,9 +1,30 @@
 {
   "slots": {
-    "home-rail": { "name": "Strona główna, kolumna boczna", "size": "300x250", "pages": "/" },
-    "home-billboard": { "name": "Strona główna, pas między sekcjami", "size": "970x250", "pages": "/" },
-    "courses-top": { "name": "Lista pól, nad wynikami", "size": "970x90", "pages": "/pola/" },
-    "course-rail": { "name": "Strona pola, kolumna boczna", "size": "300x250", "pages": "/pola/*" }
+    "home-rail": {
+      "name": "Strona główna, kolumna boczna",
+      "size": "300x250",
+      "pages": "/"
+    },
+    "home-billboard": {
+      "name": "Strona główna, pas między sekcjami",
+      "size": "970x250",
+      "pages": "/"
+    },
+    "courses-top": {
+      "name": "Lista pól, nad wynikami",
+      "size": "970x90",
+      "pages": "/pola/"
+    },
+    "course-rail": {
+      "name": "Strona pola, kolumna boczna",
+      "size": "300x250",
+      "pages": "/pola/*"
+    },
+    "trips-top": {
+      "name": "Wyjazdy, pod listą",
+      "size": "970x250",
+      "pages": "/wyjazdy/"
+    }
   },
   "campaigns": []
 }

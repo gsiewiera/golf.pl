@@ -35,3 +35,28 @@ Komponent dokleja parametry partnera i oznacza link jako `rel="sponsored"`, zgod
 - Artykuł z linkami afiliacyjnymi ma na końcu krótką informację, że serwis może otrzymać prowizję.
 - Nieaktywny partner (`active: false`) daje zwykły link bez parametrów, więc stare artykuły się nie psują.
 - Rejestrację w programach partnerskich robi Greg (wymaga danych firmy i konta do wypłat).
+
+## Wyjazdy golfowe: `src/data/trips.json`
+
+Oferty biur podróży (gotowe pakiety golfowe) pokazywane na stronie `/wyjazdy/`.
+Każda oferta korzysta z partnera z `affiliates.json`, więc link dostaje parametry partnerskie.
+
+```json
+{
+  "offers": [
+    {
+      "id": "biuro-x-algarve-7n",
+      "partner": "biuro-x",
+      "url": "https://biuro-x.pl/golf/algarve",
+      "title": "Algarve: 7 nocy i 5 rund golfa",
+      "destination": "Portugalia",
+      "nights": 7,
+      "priceFrom": "[cena] zł",
+      "text": "Hotel przy polu, transfery w cenie.",
+      "active": true
+    }
+  ]
+}
+```
+
+Agent aktualizuje oferty na podstawie strony partnera. Ceny zawsze z dopiskiem „od” i sprawdzone u organizatora.

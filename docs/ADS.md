@@ -12,6 +12,7 @@ przebudowuje stronę po każdym commicie.
 | `home-billboard` | strona główna, pas między sekcjami | 970x250 |
 | `courses-top` | lista pól, nad wynikami | 970x90 |
 | `course-rail` | każda strona pola, kolumna boczna | 300x250 |
+| `trips-top` | strona Wyjazdy, pod listą | 970x250 |
 
 Nowe miejsce: dopisz je w `slots` i wstaw `<AdSlot slot="id" />` w odpowiedniej stronie.
 
