@@ -1,6 +1,6 @@
 # golf.pl: wskazówki dla agentów
 
-Statyczny serwis w Astro, hostowany na Cloudflare Pages. Każdy commit na `main` publikuje stronę.
+Statyczny serwis w Astro, hostowany na Cloudflare Workers (static assets, `wrangler.jsonc`). Każdy commit na `main` publikuje stronę.
 
 - Dane pól: `src/data/courses.json`. `verified: false` oznacza dane jeszcze nie sprawdzone ze strony klubu.
 - Reklamy: `src/data/ads.json`, zasady w `docs/ADS.md`.

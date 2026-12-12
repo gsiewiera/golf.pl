@@ -1,0 +1,12 @@
+---
+import { u } from '../url';
+import Base from '../layouts/Base.astro';
+---
+<Base title="Nie znaleziono strony">
+  <section class="wrap section" style="max-width: 820px">
+    <p class="kicker">Błąd 404</p>
+    <h1>Ta piłka wypadła poza pole</h1>
+    <p class="lead">Nie ma takiej strony. Może szukasz pola golfowego?</p>
+    <p><a class="btn" href={u('/pola/')}>Wszystkie pola golfowe</a></p>
+  </section>
+</Base>

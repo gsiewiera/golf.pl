@@ -1,0 +1,9 @@
+{
+  // Static Astro site served from Cloudflare Workers static assets.
+  "name": "golf-pl",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
