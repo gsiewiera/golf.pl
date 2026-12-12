@@ -3,6 +3,7 @@ import { u } from '../url';
 import Base from '../layouts/Base.astro';
 import AdSlot from '../components/AdSlot.astro';
 import courses from '../data/courses.json';
+import { regionSlug } from '../regions';
 const byRegion = Object.entries(
   courses.reduce((acc, c) => ((acc[c.region] = (acc[c.region] ?? 0) + 1), acc), {} as Record<string, number>),
 ).sort((a, b) => b[1] - a[1]);
@@ -35,10 +36,15 @@ const gear = ['Nowe drivery na sezon 2027', 'Piłka do Twojej prędkości swingu
       </a>
     </article>
     <aside class="rail">
+      <div class="finder">
+        <label class="rail-title" for="finder-q">Znajdź pole</label>
+        <input id="finder-q" type="search" placeholder="Nazwa pola lub miasto" autocomplete="off" />
+        <ul id="finder-results" class="finder-results" hidden></ul>
+      </div>
       <p class="rail-title">Pola według regionu</p>
       <ul class="regions">
         {byRegion.map(([r, n]) => (
-          <li><a href={u(`/pola/?region=${encodeURIComponent(r)}`)}>{r}</a><span>{n}</span></li>
+          <li><a href={u(`/wojewodztwo/${regionSlug(r)}/`)}>{r}</a><span>{n}</span></li>
         ))}
       </ul>
       <div class="rail-ad"><AdSlot slot="home-rail" /></div>
@@ -85,6 +91,26 @@ const gear = ['Nowe drivery na sezon 2027', 'Piłka do Twojej prędkości swingu
       <ul class="headlines">{gear.map((t) => <li><span class="soon">Wkrótce</span>{t}</li>)}</ul>
     </div>
   </section>
+  <script is:inline define:vars={{ index: courses.map((c) => ({ n: c.name, t: c.town ?? '', r: c.region, h: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/pola/${c.slug}/` })) }}>
+    const q = document.getElementById('finder-q');
+    const out = document.getElementById('finder-results');
+    const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
+    q.addEventListener('input', () => {
+      const v = norm(q.value.trim());
+      out.replaceChildren();
+      if (v.length < 2) { out.hidden = true; return; }
+      const hits = index.filter((c) => norm(`${c.n} ${c.t} ${c.r}`).includes(v)).slice(0, 8);
+      for (const c of hits) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = c.h; a.textContent = c.n;
+        const s = document.createElement('span'); s.textContent = c.t || c.r;
+        a.append(s); li.append(a); out.append(li);
+      }
+      if (!hits.length) { const li = document.createElement('li'); li.className = 'none'; li.textContent = 'Brak pól dla tej frazy'; out.append(li); }
+      out.hidden = false;
+    });
+  </script>
 </Base>
 
 <style>
@@ -98,6 +124,14 @@ const gear = ['Nowe drivery na sezon 2027', 'Piłka do Twojej prędkości swingu
   .rail { border-left: 1px solid var(--rule); padding-left: 28px; }
   @media (max-width: 860px) { .rail { border-left: 0; padding-left: 0; border-top: 3px solid var(--ink); padding-top: 12px; } }
   .rail-title { margin: 0 0 6px; font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; }
+  .finder { margin-bottom: 24px; position: relative; }
+  .finder .rail-title { display: block; }
+  .finder input { width: 100%; padding: 12px 14px; border: 1px solid var(--ink); border-radius: 0; font: inherit; background: var(--white); }
+  .finder-results { list-style: none; margin: 0; padding: 0; border: 1px solid var(--ink); border-top: 0; background: var(--white); }
+  .finder-results li { border-top: 1px solid var(--rule); }
+  .finder-results a { display: flex; flex-direction: column; padding: 10px 14px; text-decoration: none; font-family: var(--serif); font-weight: 700; font-size: 1.05rem; }
+  .finder-results a span { font-family: var(--sans); font-weight: 400; font-size: .82rem; color: var(--muted); }
+  .finder-results .none { padding: 10px 14px; color: var(--muted); font-size: .9rem; }
   .regions { list-style: none; margin: 0; padding: 0; }
   .regions li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); padding: 10px 0; font-family: var(--serif); font-size: 1.2rem; }
   .regions a { text-decoration: none; }

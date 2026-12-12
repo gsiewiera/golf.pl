@@ -1,0 +1,23 @@
+---
+import { u } from '../url';
+import type { Course } from '../regions';
+interface Props { courses: Course[]; showRegion?: boolean }
+const { courses, showRegion = true } = Astro.props;
+---
+<div class="list">
+  {courses.map((c) => (
+    <a class="row" href={u(`/pola/${c.slug}/`)}>
+      {showRegion && <span class="kicker">{c.region}</span>}
+      <span class="name">{c.name}</span>
+      <span class="muted meta">{c.town ?? 'Lokalizacja do uzupełnienia'}{c.holes && ` · ${c.holes} dołków`}{c.par && ` · par ${c.par}`}</span>
+    </a>
+  ))}
+</div>
+<style>
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); column-gap: 32px; }
+  .row { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-bottom: 1px solid var(--rule); padding: 16px 0; }
+  .row .kicker { margin: 0 0 4px; font-size: .72rem; }
+  .row .name { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; line-height: 1.15; }
+  .row:hover .name { color: var(--red-dark); }
+  .row .meta { font-size: .92rem; margin-top: 4px; }
+</style>

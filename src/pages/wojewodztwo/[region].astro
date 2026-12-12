@@ -1,0 +1,31 @@
+---
+import { u } from '../../url';
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import CourseList from '../../components/CourseList.astro';
+import { regions } from '../../regions';
+export function getStaticPaths() {
+  return regions.map((r) => ({ params: { region: r.slug }, props: { r } }));
+}
+const { r } = Astro.props;
+const n = r.courses.length;
+const word = n === 1 ? 'pole golfowe' : n < 5 ? 'pola golfowe' : 'pól golfowych';
+---
+<Base title={`Pola golfowe: województwo ${r.name}`} description={`${n} ${word} w województwie ${r.name}: lokalizacja, liczba dołków, par i strona klubu.`}>
+  <section class="wrap section">
+    <p class="crumbs"><a href={u('/pola/')}>Pola golfowe</a> / {r.name}</p>
+    <p class="kicker">Województwo</p>
+    <h1>Pola golfowe: {r.name}</h1>
+    <p class="lead">{n} {word} w województwie {r.name}.</p>
+    <div class="list-wrap"><CourseList courses={r.courses} showRegion={false} /></div>
+    <div class="top-ad"><AdSlot slot="courses-top" /></div>
+    <p><a href={u('/pola/')}>← Wszystkie województwa</a></p>
+  </section>
+</Base>
+
+<style>
+  .crumbs { font-size: .85rem; color: var(--muted); margin: 0 0 18px; }
+  .crumbs a { color: var(--muted); }
+  .list-wrap { border-top: 3px solid var(--ink); margin-top: 24px; }
+  .top-ad { margin: 40px 0 24px; }
+</style>

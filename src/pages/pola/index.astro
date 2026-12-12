@@ -2,78 +2,32 @@
 import { u } from '../../url';
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
+import CourseList from '../../components/CourseList.astro';
 import courses from '../../data/courses.json';
-const sorted = [...courses].sort((a, b) => a.name.localeCompare(b.name, 'pl'));
-const regions = [...new Set(courses.map((c) => c.region))].sort((a, b) => a.localeCompare(b, 'pl'));
+import { regions } from '../../regions';
 ---
-<Base title="Pola golfowe w Polsce" description={`Katalog ${courses.length} pól golfowych w Polsce: lokalizacja, liczba dołków, par i strona klubu. Filtruj po województwie.`}>
+<Base title="Pola golfowe w Polsce" description={`Katalog ${courses.length} pól golfowych w Polsce według województw: lokalizacja, liczba dołków, par i strona klubu.`}>
   <section class="wrap section">
     <p class="kicker">Przewodnik</p>
     <h1>Pola golfowe w Polsce</h1>
-    <p class="lead">{courses.length} pól i klubów w {regions.length} województwach. Wybierz region albo wpisz nazwę pola lub miasta.</p>
-    <div class="filters">
-      <label class="sr-only" for="q">Szukaj pola</label>
-      <input id="q" type="search" placeholder="Szukaj: nazwa lub miasto" />
-      <label class="sr-only" for="region">Województwo</label>
-      <select id="region">
-        <option value="">Wszystkie województwa</option>
-        {regions.map((r) => <option value={r}>{r}</option>)}
-      </select>
-      <label class="sr-only" for="holes">Liczba dołków</label>
-      <select id="holes">
-        <option value="">Dowolna liczba dołków</option>
-        <option value="18">18 dołków i więcej</option>
-        <option value="9">9 dołków</option>
-      </select>
-    </div>
+    <p class="lead">{courses.length} pól i klubów w {regions.length} województwach.</p>
+    <nav class="jump" aria-label="Województwa">
+      {regions.map((r) => <a href={`#${r.slug}`}>{r.name} <span>{r.courses.length}</span></a>)}
+    </nav>
     <div class="top-ad"><AdSlot slot="courses-top" /></div>
-    <p id="count" class="muted count"></p>
-    <div class="list" id="list">
-      {sorted.map((c) => (
-        <a class="row" href={u(`/pola/${c.slug}/`)} data-region={c.region} data-holes={c.holes ?? ''} data-text={`${c.name} ${c.town ?? ''}`.toLowerCase()}>
-          <span class="kicker">{c.region}</span>
-          <span class="name">{c.name}</span>
-          <span class="muted meta">{c.town ?? 'Lokalizacja do uzupełnienia'}{c.holes && ` · ${c.holes} dołków`}{c.par && ` · par ${c.par}`}</span>
-        </a>
-      ))}
-    </div>
+    {regions.map((r) => (
+      <section class="region" id={r.slug}>
+        <div class="section-head"><h2>{r.name}</h2><a href={u(`/wojewodztwo/${r.slug}/`)}>{r.courses.length} {r.courses.length === 1 ? 'pole' : r.courses.length < 5 ? 'pola' : 'pól'} →</a></div>
+        <CourseList courses={r.courses} showRegion={false} />
+      </section>
+    ))}
   </section>
-  <script>
-    const q = document.getElementById('q') as HTMLInputElement;
-    const region = document.getElementById('region') as HTMLSelectElement;
-    const holes = document.getElementById('holes') as HTMLSelectElement;
-    const count = document.getElementById('count')!;
-    const params = new URLSearchParams(location.search);
-    if (params.get('q')) q.value = params.get('q')!;
-    if (params.get('region')) region.value = params.get('region')!;
-    const cards = [...document.querySelectorAll<HTMLElement>('#list .row')];
-    function apply() {
-      const text = q.value.trim().toLowerCase();
-      let n = 0;
-      for (const el of cards) {
-        const first = parseInt(el.dataset.holes ?? '', 10) || 0;
-        const okHoles = !holes.value || (holes.value === '9' ? first === 9 : first >= 18);
-        const ok = (!region.value || el.dataset.region === region.value) && (!text || el.dataset.text!.includes(text)) && okHoles;
-        el.hidden = !ok;
-        if (ok) n++;
-      }
-      count.textContent = `Pokazuję ${n} z ${cards.length}`;
-    }
-    [q, region, holes].forEach((el) => el.addEventListener('input', apply));
-    apply();
-  </script>
 </Base>
 
 <style>
-  .filters { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 8px; border-top: 3px solid var(--ink); padding-top: 16px; }
-  .filters input, .filters select { flex: 1 1 220px; padding: 12px 14px; border: 1px solid var(--ink); border-radius: 0; font: inherit; min-width: 220px; background: var(--white); }
-  .top-ad { margin: 20px 0 8px; }
-  .count { font-size: .9rem; }
-  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); column-gap: 32px; }
-  .row { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-bottom: 1px solid var(--rule); padding: 16px 0; }
-  .row .kicker { margin: 0 0 4px; font-size: .72rem; }
-  .row .name { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; line-height: 1.15; }
-  .row:hover .name { color: var(--red-dark); }
-  .row .meta { font-size: .92rem; margin-top: 4px; }
-  [hidden] { display: none !important; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: flex-start; border: 0; border-top: 3px solid var(--ink); padding: 16px 0 0; margin-top: 24px; }
+  .jump a { text-transform: none; letter-spacing: 0; font-family: var(--serif); font-size: 1.1rem; font-weight: 500; }
+  .jump span { font-family: var(--sans); color: var(--red); font-weight: 700; font-size: .85rem; }
+  .top-ad { margin: 28px 0 8px; }
+  .region { margin-top: 36px; scroll-margin-top: 16px; }
 </style>
