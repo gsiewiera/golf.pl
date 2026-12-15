@@ -24,6 +24,11 @@
       "name": "Wyjazdy, pod listą",
       "size": "970x250",
       "pages": "/wyjazdy/"
+    },
+    "article-bottom": {
+      "name": "Porady i artykuły, pod treścią",
+      "size": "728x90",
+      "pages": "/porady/*, /aktualnosci/*"
     }
   },
   "campaigns": []

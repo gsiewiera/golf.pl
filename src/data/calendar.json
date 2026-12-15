@@ -1,0 +1,307 @@
+{
+  "season": 2027,
+  "updated": "2026-12-15",
+  "notes": [
+    "Harmonogram PZG może się zmienić. Pola gospodarzy PZG poda później.",
+    "Mistrzostwa Polski Juniorów Młodszych (Ogólnopolska Olimpiada Młodzieży): termin do ustalenia."
+  ],
+  "events": [
+    {
+      "id": "ii-mistrzostwa-polski-amatorow-indoor-golf-2027",
+      "start": "2026-11-27",
+      "end": "2027-03-13",
+      "name": "II Mistrzostwa Polski Amatorów Indoor Golf",
+      "scope": "polska",
+      "category": "Indoor",
+      "venue": "rozgrywki na symulatorach",
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "ii-mistrzostwa-polski-indoor-golf-pros-singles-2027",
+      "start": "2026-11-27",
+      "end": "2027-03-15",
+      "name": "II Mistrzostwa Polski Indoor Golf: Pros & Singles",
+      "scope": "polska",
+      "category": "Indoor",
+      "venue": "rozgrywki na symulatorach",
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "the-players-championship-2027",
+      "start": "2027-03-11",
+      "end": "2027-03-14",
+      "name": "The Players Championship",
+      "scope": "swiat",
+      "category": "PGA Tour",
+      "venue": "TPC Sawgrass, Ponte Vedra Beach (USA)",
+      "source": "https://www.pgatour.com/article/news/latest/2026/08/26/pga-tour-announces-2027-schedule-through-tour-championship",
+      "results": null
+    },
+    {
+      "id": "the-masters-2027",
+      "start": "2027-04-08",
+      "end": "2027-04-11",
+      "name": "The Masters",
+      "scope": "swiat",
+      "category": "Major",
+      "venue": "Augusta National Golf Club (USA)",
+      "source": "https://www.pgatour.com/article/news/latest/2026/08/26/pga-tour-announces-2027-schedule-through-tour-championship",
+      "results": null
+    },
+    {
+      "id": "mistrzostwa-polski-par-2027",
+      "start": "2027-04-24",
+      "end": "2027-04-25",
+      "name": "Mistrzostwa Polski Par",
+      "scope": "polska",
+      "category": "Amatorzy",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "mistrzostwa-regionow-2027",
+      "start": "2027-05-07",
+      "end": "2027-05-09",
+      "name": "Mistrzostwa Regionów",
+      "scope": "polska",
+      "category": "Drużynowe",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "mistrzostwa-polski-master-seniorow-2027",
+      "start": "2027-05-20",
+      "end": "2027-05-21",
+      "name": "Mistrzostwa Polski Master Seniorów",
+      "scope": "polska",
+      "category": "Seniorzy",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "pga-championship-2027",
+      "start": "2027-05-20",
+      "end": "2027-05-23",
+      "name": "PGA Championship",
+      "scope": "swiat",
+      "category": "Major",
+      "venue": "PGA Frisco, Teksas (USA)",
+      "source": "https://www.pgatour.com/article/news/latest/2026/08/26/pga-tour-announces-2027-schedule-through-tour-championship",
+      "results": null
+    },
+    {
+      "id": "pko-bank-polski-mistrzostwa-polski-match-play-2027",
+      "start": "2027-05-27",
+      "end": "2027-05-29",
+      "name": "PKO Bank Polski Mistrzostwa Polski Match Play",
+      "scope": "polska",
+      "category": "Amatorzy",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "pko-bank-polski-mistrzostwa-polski-mezczyzn-i-kobiet-2027",
+      "start": "2027-06-03",
+      "end": "2027-06-05",
+      "name": "PKO Bank Polski Mistrzostwa Polski Mężczyzn i Kobiet",
+      "scope": "polska",
+      "category": "Amatorzy",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "pko-bank-polski-klubowe-mistrzostwa-polski-kobiet-2027",
+      "start": "2027-06-10",
+      "end": "2027-06-12",
+      "name": "PKO Bank Polski Klubowe Mistrzostwa Polski Kobiet",
+      "scope": "polska",
+      "category": "Drużynowe",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "pko-bank-polski-mistrzostwa-polski-seniorow-2027",
+      "start": "2027-06-17",
+      "end": "2027-06-19",
+      "name": "PKO Bank Polski Mistrzostwa Polski Seniorów",
+      "scope": "polska",
+      "category": "Seniorzy",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "u-s-open-2027",
+      "start": "2027-06-17",
+      "end": "2027-06-20",
+      "name": "U.S. Open",
+      "scope": "swiat",
+      "category": "Major",
+      "venue": "Pebble Beach Golf Links, Kalifornia (USA)",
+      "source": "https://www.pgatour.com/article/news/latest/2026/08/26/pga-tour-announces-2027-schedule-through-tour-championship",
+      "results": null
+    },
+    {
+      "id": "mistrzostwa-polski-na-polu-9-dolkowym-2027",
+      "start": "2027-06-26",
+      "end": "2027-06-27",
+      "name": "Mistrzostwa Polski na Polu 9-dołkowym",
+      "scope": "polska",
+      "category": "Amatorzy",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "pko-bank-polski-klubowe-mistrzostwa-polski-seniorow-2027",
+      "start": "2027-06-30",
+      "end": "2027-07-03",
+      "name": "PKO Bank Polski Klubowe Mistrzostwa Polski Seniorów",
+      "scope": "polska",
+      "category": "Drużynowe",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "klubowe-mistrzostwa-polski-mezczyzn-dywizja-2-2027",
+      "start": "2027-07-07",
+      "end": "2027-07-10",
+      "name": "Klubowe Mistrzostwa Polski Mężczyzn, dywizja 2",
+      "scope": "polska",
+      "category": "Drużynowe",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "the-open-championship-2027",
+      "start": "2027-07-15",
+      "end": "2027-07-18",
+      "name": "The Open Championship",
+      "scope": "swiat",
+      "category": "Major",
+      "venue": "St Andrews, Old Course (Szkocja)",
+      "source": "https://www.pgatour.com/article/news/latest/2026/08/26/pga-tour-announces-2027-schedule-through-tour-championship",
+      "results": null
+    },
+    {
+      "id": "pko-bank-polski-mistrzostwa-polski-hcp-2027",
+      "start": "2027-07-22",
+      "end": "2027-07-24",
+      "name": "PKO Bank Polski Mistrzostwa Polski HCP",
+      "scope": "polska",
+      "category": "Amatorzy",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "pko-bank-polski-mistrzostwa-polski-juniorow-19-25-i-mid-amatorow-2027",
+      "start": "2027-07-29",
+      "end": "2027-07-31",
+      "name": "PKO Bank Polski Mistrzostwa Polski Juniorów, 19-25 i Mid-Amatorów",
+      "scope": "polska",
+      "category": "Juniorzy",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "gloria-hotels-klubowe-mistrzostwa-polski-mezczyzn-dywizja-1-by-ventus-exclusive-2027",
+      "start": "2027-08-04",
+      "end": "2027-08-07",
+      "name": "Gloria Hotels Klubowe Mistrzostwa Polski Mężczyzn, dywizja 1 by Ventus Exclusive",
+      "scope": "polska",
+      "category": "Drużynowe",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "pko-bank-polski-klubowe-mistrzostwa-polski-juniorow-2027",
+      "start": "2027-08-17",
+      "end": "2027-08-19",
+      "name": "PKO Bank Polski Klubowe Mistrzostwa Polski Juniorów",
+      "scope": "polska",
+      "category": "Juniorzy",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "pko-bank-polski-klubowe-mistrzostwa-polski-mlodzikow-2027",
+      "start": "2027-08-17",
+      "end": "2027-08-19",
+      "name": "PKO Bank Polski Klubowe Mistrzostwa Polski Młodzików",
+      "scope": "polska",
+      "category": "Juniorzy",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "tour-championship-final-fedex-cup-2027",
+      "start": "2027-08-26",
+      "end": "2027-08-29",
+      "name": "Tour Championship (finał FedEx Cup)",
+      "scope": "swiat",
+      "category": "PGA Tour",
+      "venue": "East Lake Golf Club, Atlanta (USA)",
+      "source": "https://www.pgatour.com/article/news/latest/2026/08/26/pga-tour-announces-2027-schedule-through-tour-championship",
+      "results": null
+    },
+    {
+      "id": "klubowe-mistrzostwa-polski-master-seniorow-2027",
+      "start": "2027-09-07",
+      "end": "2027-09-08",
+      "name": "Klubowe Mistrzostwa Polski Master Seniorów",
+      "scope": "polska",
+      "category": "Drużynowe",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "audi-junior-tour-masters-2027",
+      "start": "2027-09-16",
+      "end": "2027-09-18",
+      "name": "Audi Junior Tour Masters",
+      "scope": "polska",
+      "category": "Juniorzy",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    },
+    {
+      "id": "ryder-cup-2027",
+      "start": "2027-09-17",
+      "end": "2027-09-19",
+      "name": "Ryder Cup",
+      "scope": "swiat",
+      "category": "Ryder Cup",
+      "venue": "Adare Manor, hrabstwo Limerick (Irlandia)",
+      "source": "https://www.skysports.com/golf/news/12040/13563739/golf-majors-in-2027-schedule-dates-venues-for-the-open-us-open-ryder-cup-and-more",
+      "results": null
+    },
+    {
+      "id": "pko-bank-polski-mistrzostwa-polski-zawodowcow-i-amatorow-2027",
+      "start": "2027-09-30",
+      "end": "2027-10-02",
+      "name": "PKO Bank Polski Mistrzostwa Polski Zawodowców i Amatorów",
+      "scope": "polska",
+      "category": "Pro-Am",
+      "venue": null,
+      "source": "https://polski.golf/2026/10/harmonogram-turniejow-mistrzowskich-2027/",
+      "results": null
+    }
+  ]
+}

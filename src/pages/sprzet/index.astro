@@ -1,16 +1,19 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+
+const posts = (await getCollection('wpisy', (e) => e.data.approved && e.data.kind === 'sprzet')).sort((a, b) => +b.data.date - +a.data.date);
 ---
-<Base title="Nowości sprzętowe" description="Nowe drivery, żelaza, putter, piłki i gadżety golfowe. Co wypuścili producenci i czy warto.">
+<Base title="Nowości sprzętowe" description="Nowe drivery, żelaza, puttery, piłki i gadżety golfowe. Co wypuścili producenci, co zmieniają przepisy i czy warto.">
   <section class="wrap section narrow">
     <p class="kicker">Sprzęt</p>
     <h1>Nowości sprzętowe</h1>
-    <p class="lead">Nowe drivery, żelaza, putter, piłki i gadżety golfowe. Co wypuścili producenci i czy warto.</p>
-    <div class="note">Codzienny przegląd nowości ruszy razem z pierwszymi artykułami.</div>
+    <p class="lead">Nowe drivery, żelaza, puttery, piłki i gadżety golfowe. Co wypuścili producenci, co zmieniają przepisy i czy warto.</p>
+    <PostList posts={posts} showKind={false} />
   </section>
 </Base>
 
 <style>
-  .narrow { max-width: 820px; }
-  .note { margin-top: 28px; }
+  .narrow { max-width: 860px; }
 </style>

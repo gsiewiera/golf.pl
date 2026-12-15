@@ -13,6 +13,7 @@ przebudowuje stronę po każdym commicie.
 | `courses-top` | lista pól, nad wynikami | 970x90 |
 | `course-rail` | każda strona pola, kolumna boczna | 300x250 |
 | `trips-top` | strona Wyjazdy, pod listą | 970x250 |
+| `article-bottom` | porady i artykuły, pod treścią | 728x90 |
 
 Nowe miejsce: dopisz je w `slots` i wstaw `<AdSlot slot="id" />` w odpowiedniej stronie.
 
