@@ -4,6 +4,7 @@ Statyczny serwis w Astro, hostowany na Cloudflare Workers (static assets, `wrang
 
 - Dane pól: `src/data/courses.json`. `verified: false` oznacza dane jeszcze nie sprawdzone ze strony klubu.
 - Reklamy: `src/data/ads.json`, zasady w `docs/ADS.md`.
+- Treści (porady, newsy, sprzęt, ciekawostki, kalendarz): `src/content/`, `src/data/calendar.json`, zasady w `docs/CONTENT.md`.
 - Afiliacja: `src/data/affiliates.json`, oferty wyjazdów `src/data/trips.json`, zasady w `docs/AFFILIATE.md`.
 - Wygląd: styl „Magazyn” (Newsreader + Inter, czerwony akcent `#B3261E`), zmienne CSS w `src/layouts/Base.astro`.
 - Linki wewnętrzne zawsze przez `u()` z `src/url.ts`.

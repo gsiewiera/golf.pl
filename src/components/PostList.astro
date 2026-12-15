@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { u } from '../url';
+import { longDate } from '../dates';
+import { kindLabel } from '../kinds';
+
+interface Props { posts: CollectionEntry<'wpisy'>[]; showKind?: boolean }
+const { posts, showKind = true } = Astro.props;
+---
+<ul class="posts">
+  {posts.map((p) => (
+    <li>
+      <a href={u(`/aktualnosci/${p.id}/`)}>
+        <p class="kicker">{showKind && `${kindLabel[p.data.kind]} · `}{longDate(p.data.date)}</p>
+        <h3>{p.data.title}</h3>
+        <p class="muted">{p.data.description}</p>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .posts { list-style: none; margin: 0; padding: 0; }
+  .posts li { border-bottom: 1px solid var(--rule); }
+  .posts a { display: block; padding: 18px 0; text-decoration: none; color: inherit; }
+  .posts h3 { margin: 0 0 6px; font-size: 1.5rem; }
+  .posts a:hover h3 { color: var(--red-dark); }
+  .posts p { margin: 0; }
+  .posts .kicker { margin-bottom: 6px; }
+</style>

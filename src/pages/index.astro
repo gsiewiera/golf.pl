@@ -4,18 +4,21 @@ import Base from '../layouts/Base.astro';
 import AdSlot from '../components/AdSlot.astro';
 import courses from '../data/courses.json';
 import { regionSlug } from '../regions';
+import { getCollection } from 'astro:content';
+import calendar from '../data/calendar.json';
+import { dateRange } from '../dates';
 const byRegion = Object.entries(
   courses.reduce((acc, c) => ((acc[c.region] = (acc[c.region] ?? 0) + 1), acc), {} as Record<string, number>),
 ).sort((a, b) => b[1] - a[1]);
 const weekly = courses.find((c) => c.slug === 'postolowo')!;
 const picks = ['sand-valley', 'krakow-valley', 'modry-las', 'mazury'].map((s) => courses.find((c) => c.slug === s)!);
-const tips = [
-  'Jak trzymać kij golfowy: trzy chwyty i jeden częsty błąd',
-  'Ustawienie do piłki w czterech krokach',
-  'Jak wydłużyć drive bez siłowania się',
-  'Zielona karta: jak zacząć grać w Polsce',
-];
-const gear = ['Nowe drivery na sezon 2027', 'Piłka do Twojej prędkości swingu', 'Dalmierze i zegarki GPS', 'Hybryda zamiast długich żelaz?'];
+const tipIds = ['chwyt-golfowy', 'dlugi-drive-bez-silowania', 'putting-kontrola-dystansu', 'zielona-karta-jak-zaczac'];
+const allTips = await getCollection('porady', (e) => e.data.approved);
+const tips = tipIds.map((id) => allTips.find((t) => t.id === id)).filter((t) => t !== undefined);
+const posts = (await getCollection('wpisy', (e) => e.data.approved)).sort((a, b) => +b.data.date - +a.data.date);
+const gear = posts.filter((p) => p.data.kind === 'sprzet').slice(0, 4);
+const today = new Date().toISOString().slice(0, 10);
+const upcoming = calendar.events.filter((e) => e.end >= today && !e.start.startsWith(String(calendar.season - 1))).slice(0, 5);
 ---
 <Base title="Golf.pl">
   <section class="wrap top">
@@ -77,18 +80,20 @@ const gear = ['Nowe drivery na sezon 2027', 'Piłka do Twojej prędkości swingu
     </div>
     <div>
       <div class="section-head"><h2>Kalendarz turniejów</h2><a href={u('/kalendarz/')}>Kalendarz →</a></div>
-      <p class="spaced">Terminy sezonu 2027 dodamy, gdy Polski Związek Golfa i kluby je opublikują. Po każdym turnieju pojawią się tu wyniki.</p>
+      <ul class="headlines">{upcoming.map((e) => (
+        <li><span class="soon">{dateRange(e.start, e.end)} · {e.scope === 'polska' ? 'Polska' : 'Świat'}</span>{e.name}</li>
+      ))}</ul>
     </div>
   </section>
 
   <section class="wrap section cols2">
     <div>
       <div class="section-head"><h2>Porady</h2><a href={u('/porady/')}>Porady →</a></div>
-      <ul class="headlines">{tips.map((t) => <li><span class="soon">Wkrótce</span>{t}</li>)}</ul>
+      <ul class="headlines">{tips.map((t) => <li><span class="soon">{t.data.category}</span><a class="plain" href={u(`/porady/${t.id}/`)}>{t.data.title}</a></li>)}</ul>
     </div>
     <div>
       <div class="section-head"><h2>Sprzęt</h2><a href={u('/sprzet/')}>Sprzęt →</a></div>
-      <ul class="headlines">{gear.map((t) => <li><span class="soon">Wkrótce</span>{t}</li>)}</ul>
+      <ul class="headlines">{gear.map((p) => <li><span class="soon">Sprzęt</span><a class="plain" href={u(`/aktualnosci/${p.id}/`)}>{p.data.title}</a></li>)}</ul>
     </div>
   </section>
   <script is:inline define:vars={{ index: courses.map((c) => ({ n: c.name, t: c.town ?? '', r: c.region, h: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/pola/${c.slug}/` })) }}>
