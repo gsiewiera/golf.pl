@@ -2,6 +2,7 @@
 title: "Golf na Księżycu: uderzenia Alana Sheparda"
 description: "6 lutego 1971 r. astronauta Apollo 14 uderzył dwie piłki golfowe na powierzchni Księżyca."
 kind: ciekawostka
+image: ciekawostka-pilki
 date: 2026-12-15
 sources:
   - name: "USGA: The Moon Club"

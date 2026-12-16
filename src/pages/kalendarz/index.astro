@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
 import calendar from '../../data/calendar.json';
 import { dateRange, monthNames } from '../../dates';
 
@@ -24,9 +25,14 @@ const jsonLd = {
 ---
 <Base title={`Kalendarz turniejów golfowych ${calendar.season}`} description={`Terminy turniejów mistrzowskich Polskiego Związku Golfa na sezon ${calendar.season} oraz najważniejsze turnieje świata: majory i Ryder Cup.`} jsonLd={jsonLd}>
   <section class="wrap section narrow">
-    <p class="kicker">Turnieje</p>
-    <h1>Kalendarz turniejów golfowych {calendar.season}</h1>
-    <p class="lead">Mistrzostwa Polski według harmonogramu Polskiego Związku Golfa oraz najważniejsze turnieje świata. Po każdym turnieju dodamy wyniki.</p>
+    <div class="banner page-banner">
+      <Photo name="pole-5" alt="Green z bunkrami i golfistami widziany z drona" eager sizes="(max-width: 900px) 100vw, 860px" />
+      <div class="inner">
+        <p class="kicker">Turnieje</p>
+        <h1>Kalendarz turniejów golfowych {calendar.season}</h1>
+        <p class="lead">Mistrzostwa Polski według harmonogramu Polskiego Związku Golfa oraz najważniejsze turnieje świata. Po każdym turnieju dodamy wyniki.</p>
+      </div>
+    </div>
     <ul class="legend">
       <li><span class="tag pl">Polska</span> turnieje mistrzowskie PZG</li>
       <li><span class="tag world">Świat</span> majory, Players, Ryder Cup</li>
@@ -60,13 +66,15 @@ const jsonLd = {
 </Base>
 
 <style>
-  .narrow { max-width: 860px; }
+  .narrow { max-width: 900px; }
+  .page-banner { min-height: 300px; margin-bottom: 18px; }
   .legend { list-style: none; padding: 0; margin: 8px 0 0; display: flex; gap: 8px 24px; flex-wrap: wrap; font-size: .9rem; color: var(--muted); }
   .tag { display: inline-block; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 2px 6px; margin-right: 8px; vertical-align: 3px; font-family: var(--sans); }
-  .tag.pl { background: var(--red); color: var(--white); }
-  .tag.world { background: var(--ink); color: var(--paper); }
+  .tag { border-radius: 999px; padding: 3px 9px; }
+  .tag.pl { background: var(--green-700); color: var(--white); }
+  .tag.world { background: var(--sky); color: var(--sky-700); }
   .month { margin-top: 36px; }
-  .month h2 { border-top: 3px solid var(--ink); padding-top: 12px; margin: 0; font-size: 1.7rem; }
+  .month h2 { border-top: 3px solid var(--green-900); padding-top: 12px; margin: 0; font-size: 1.7rem; }
   .events { list-style: none; margin: 0; padding: 0; }
   .event { display: grid; grid-template-columns: 170px 1fr; gap: 16px; border-bottom: 1px solid var(--rule); padding: 14px 0; }
   @media (max-width: 600px) { .event { grid-template-columns: 1fr; gap: 2px; } }

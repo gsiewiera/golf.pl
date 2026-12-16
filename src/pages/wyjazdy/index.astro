@@ -3,6 +3,9 @@ import { u } from '../../url';
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import AffiliateLink from '../../components/AffiliateLink.astro';
+import Photo from '../../components/Photo.astro';
+import CourseArt from '../../components/CourseArt.astro';
+import CourseBadge from '../../components/CourseBadge.astro';
 import courses from '../../data/courses.json';
 import trips from '../../data/trips.json';
 
@@ -18,21 +21,26 @@ const stays = ['sand-valley', 'amber-baltic', 'gradi', 'kalinowe-pola', 'krakow-
 ---
 <Base title="Wyjazdy golfowe" description="Wyjazdy golfowe w Polsce i za granicą: gotowe pakiety od biur podróży oraz polskie pola z noclegiem na miejscu.">
   <section class="wrap section">
-    <p class="kicker">Wyjazdy</p>
-    <h1>Wyjazdy golfowe</h1>
-    <p class="lead">Gotowe pakiety od biur specjalizujących się w golfie oraz polskie pola, na których przenocujesz tuż przy pierwszym tee.</p>
+    <div class="banner page-banner">
+      <Photo name="wyjazd-1" alt="Golfiści przy greenie z bunkrami na klifowym polu nad morzem" eager sizes="(max-width: 1200px) 100vw, 1150px" />
+      <div class="inner">
+        <p class="kicker">Wyjazdy</p>
+        <h1>Wyjazdy golfowe</h1>
+        <p class="lead">Gotowe pakiety od biur specjalizujących się w golfie oraz polskie pola, na których przenocujesz tuż przy pierwszym tee.</p>
+      </div>
+    </div>
 
     <div class="section-head block"><h2>Gotowe wyjazdy</h2></div>
     {offers.length > 0 ? (
       <div class="offers">
         {offers.map((o) => (
-          <article class="offer">
+          <article class="card offer"><div class="body">
             <p class="kicker">{o.destination}{o.nights && ` · ${o.nights} nocy`}</p>
             <h3>{o.title}</h3>
             {o.text && <p class="muted">{o.text}</p>}
             {o.priceFrom && <p class="price">od {o.priceFrom}</p>}
             <AffiliateLink partner={o.partner} url={o.url}>Zobacz ofertę ↗</AffiliateLink>
-          </article>
+          </div></article>
         ))}
       </div>
     ) : (
@@ -42,10 +50,13 @@ const stays = ['sand-valley', 'amber-baltic', 'gradi', 'kalinowe-pola', 'krakow-
     <div class="section-head block"><h2>Golf z noclegiem w Polsce</h2><a href={u('/pola/')}>Wszystkie pola →</a></div>
     <div class="stays">
       {stays.map((c) => (
-        <a class="stay" href={u(`/pola/${c.slug}/`)}>
-          <span class="kicker">{c.region}</span>
-          <span class="name">{c.name}</span>
-          <span class="muted">{c.town} · {c.holes} dołków</span>
+        <a class="card stay" href={u(`/pola/${c.slug}/`)}>
+          <div class="media"><CourseArt slug={c.slug} name={c.name} region={c.region} sizes="(max-width: 860px) 100vw, 360px" /></div>
+          <div class="body">
+            <div class="row"><CourseBadge slug={c.slug} name={c.name} region={c.region} size={40} />
+              <div><span class="kicker">{c.region}</span><h3>{c.name}</h3></div></div>
+            <span class="muted small">{c.town} · {c.holes} dołków · nocleg na miejscu</span>
+          </div>
         </a>
       ))}
     </div>
@@ -57,14 +68,13 @@ const stays = ['sand-valley', 'amber-baltic', 'gradi', 'kalinowe-pola', 'krakow-
 <style>
   .block { margin-top: 40px; }
   .note { margin-top: 18px; }
-  .offers, .stays { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); column-gap: 32px; }
-  .offer { border-bottom: 1px solid var(--rule); padding: 18px 0; }
-  .offer h3 { margin: 0 0 6px; font-size: 1.4rem; }
-  .offer p { margin: 0 0 8px; }
-  .price { font-weight: 700; color: var(--red); }
-  .stay { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-bottom: 1px solid var(--rule); padding: 16px 0; }
-  .stay .kicker { margin: 0 0 4px; font-size: .72rem; }
-  .stay .name { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; line-height: 1.15; }
-  .stay:hover .name { color: var(--red-dark); }
+  .page-banner { min-height: 320px; }
+  .offers, .stays { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; margin-top: 18px; }
+  .offer h3 { font-size: 1.4rem; }
+  .price { font-weight: 700; color: var(--green-700); }
+  .stay .row { display: flex; gap: 12px; align-items: center; }
+  .stay .kicker { margin: 0; font-size: .7rem; }
+  .stay h3 { font-size: 1.25rem; }
+  .small { font-size: .88rem; }
   .ad-wrap { margin: 40px 0 20px; }
 </style>

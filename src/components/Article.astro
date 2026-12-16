@@ -3,13 +3,16 @@ import { u } from '../url';
 import Base from '../layouts/Base.astro';
 import AdSlot from './AdSlot.astro';
 import { longDate } from '../dates';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 
 interface Props {
   title: string; description: string; date: Date; kicker: string;
   crumb: { href: string; label: string };
   sources?: { name: string; url: string }[];
+  image?: ImageMetadata; imageAlt?: string; imageCredit?: string;
 }
-const { title, description, date, kicker, crumb, sources } = Astro.props;
+const { title, description, date, kicker, crumb, sources, image, imageAlt = '', imageCredit = 'Zdjęcie ilustracyjne' } = Astro.props;
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Article', headline: title, description,
   datePublished: date.toISOString().slice(0, 10), inLanguage: 'pl-PL',
@@ -22,6 +25,12 @@ const jsonLd = {
     <p class="kicker">{kicker}</p>
     <h1>{title}</h1>
     <p class="lead">{description}</p>
+    {image && (
+      <figure class="hero-img">
+        <Image src={image} alt={imageAlt} widths={[480, 760, 1000, 1270]} sizes="(max-width: 860px) 100vw, 760px" loading="eager" fetchpriority="high" />
+        <figcaption>{imageCredit}</figcaption>
+      </figure>
+    )}
     <p class="muted byline">Redakcja Golf.pl · <time datetime={date.toISOString().slice(0, 10)}>{longDate(date)}</time></p>
     <div class="body"><slot /></div>
     {sources && sources.length > 0 && (
@@ -38,12 +47,18 @@ const jsonLd = {
 <style>
   .article { max-width: 760px; }
   .crumbs { font-size: .88rem; margin: 0 0 18px; }
+  .hero-img { position: relative; margin: 8px 0 18px; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--green-100); }
+  .hero-img :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-img figcaption { position: absolute; right: 10px; bottom: 8px; font-size: .7rem; color: #fff; background: rgba(14,59,44,.65); padding: 2px 8px; border-radius: 999px; }
+  .crumbs a { text-decoration: none; }
+  .body :global(a) { color: var(--green-700); }
+  .body :global(blockquote) { border-left: 4px solid var(--green-400); margin: 1em 0; padding: 4px 18px; background: var(--green-100); border-radius: 0 10px 10px 0; }
   .byline { font-size: .88rem; border-bottom: 1px solid var(--rule); padding-bottom: 16px; }
   .body { font-family: var(--serif); font-size: 1.2rem; line-height: 1.65; }
   .body :global(h2) { font-size: 1.6rem; margin: 1.6em 0 .4em; }
   .body :global(li) { margin: .3em 0; }
   .body :global(strong) { font-weight: 700; }
-  .sources { margin-top: 36px; border-top: 3px solid var(--ink); padding-top: 12px; font-size: .92rem; }
+  .sources { margin-top: 36px; border-top: 3px solid var(--green-900); padding-top: 12px; font-size: .92rem; }
   .sources ul { margin: 6px 0 0; padding-left: 18px; }
   .rail-title { margin: 0; font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; }
   .ad-wrap { margin-top: 36px; }

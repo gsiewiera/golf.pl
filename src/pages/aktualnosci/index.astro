@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
 import PostList from '../../components/PostList.astro';
 
 const posts = (await getCollection('wpisy', (e) => e.data.approved)).sort((a, b) => +b.data.date - +a.data.date);
@@ -9,9 +10,14 @@ const trivia = posts.filter((p) => p.data.kind === 'ciekawostka');
 ---
 <Base title="Aktualności i ciekawostki" description="Co słychać w polskim i światowym golfie: turnieje, sprzęt, przepisy, ciekawostki i historie.">
   <section class="wrap section">
-    <p class="kicker">Aktualności</p>
-    <h1>Aktualności i ciekawostki</h1>
-    <p class="lead">Co słychać w polskim i światowym golfie: turnieje, sprzęt, przepisy, ciekawostki i historie.</p>
+    <div class="banner page-banner">
+      <Photo name="news-links" alt="Golfista na nadmorskim polu pod pochmurnym niebem" eager sizes="(max-width: 1200px) 100vw, 1150px" />
+      <div class="inner">
+        <p class="kicker">Aktualności</p>
+        <h1>Aktualności i ciekawostki</h1>
+        <p class="lead">Co słychać w polskim i światowym golfie: turnieje, sprzęt, przepisy, ciekawostki i historie.</p>
+      </div>
+    </div>
     <div class="cols">
       <div>
         <div class="section-head"><h2>Najnowsze</h2></div>
@@ -26,6 +32,7 @@ const trivia = posts.filter((p) => p.data.kind === 'ciekawostka');
 </Base>
 
 <style>
-  .cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px; margin-top: 24px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px; margin-top: 36px; }
+  .page-banner { min-height: 300px; }
   @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
 </style>

@@ -37,68 +37,143 @@ const path = Astro.url.pathname;
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 </head>
 <body>
-  <header class="wrap masthead" class:list={[isHome ? 'home' : 'compact']}>
-    {isHome && (
-      <div class="topline"><span class="date" id="today">Magazyn o polskim golfie</span><span><a href={u('/reklama/')}>Reklama</a> · <a href={u('/o-nas/')}>O serwisie</a></span></div>
-    )}
-    <div class="brandrow">
-      <a href={u('/')} class="logo">golf.pl</a>
+  <div class="topbar"><div class="wrap topline">
+    <span class="date" id="today">Magazyn o polskim golfie</span>
+    <span><a href={u('/reklama/')}>Reklama</a> · <a href={u('/o-nas/')}>O serwisie</a></span>
+  </div></div>
+  <header class="masthead" class:list={[isHome ? 'home' : 'compact']}>
+    <div class="wrap brandrow">
+      <a href={u('/')} class="logo" aria-label="golf.pl, strona główna">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="#1E5E43" />
+          <ellipse cx="24" cy="36" rx="14" ry="4" fill="#8CC56E" />
+          <line x1="22" y1="10" x2="22" y2="36" stroke="#fff" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M22 10 L35 14.5 L22 19 Z" fill="#E0463A" />
+          <circle cx="30" cy="35" r="2.6" fill="#fff" />
+        </svg>
+        <span>golf<em>.pl</em></span>
+      </a>
+      {isHome && <p class="tagline">Pola, turnieje, porady i sprzęt. Wszystko o golfie w Polsce.</p>}
     </div>
-    <nav aria-label="Główna nawigacja">
+    <nav aria-label="Główna nawigacja"><div class="wrap navrow">
       {nav.map((n) => <a href={u(n.href)} aria-current={path.startsWith(u(n.href)) ? 'page' : undefined}>{n.label}</a>)}
-    </nav>
+    </div></nav>
   </header>
   <main><slot /></main>
-  <footer class="wrap"><div class="site-footer">
-    <a href={u('/')} class="logo small">golf.pl</a>
-    <p><a href={u('/reklama/')}>Reklama i współpraca</a> · <a href={u('/o-nas/')}>O serwisie</a></p>
-    <p class="muted fine">Dane o polach pochodzą ze stron klubów. Przed przyjazdem sprawdź aktualne informacje w klubie.</p>
-  </div></footer>
-  {isHome && <script is:inline>document.getElementById('today').textContent = new Intl.DateTimeFormat('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());</script>}
+  <footer class="site-footer">
+    <svg class="hills" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 80 L0 46 C180 10 360 60 560 34 S900 0 1080 30 S1320 52 1440 22 L1440 80 Z" fill="#2F6B3B" />
+      <path d="M0 80 L0 62 C240 34 420 76 700 52 S1100 30 1440 56 L1440 80 Z" fill="#0E3B2C" />
+    </svg>
+    <div class="foot"><div class="wrap cols">
+      <div>
+        <a href={u('/')} class="logo small"><span>golf<em>.pl</em></span></a>
+        <p>Magazyn o polskim golfie: pola, turnieje, porady, sprzęt i wyjazdy.</p>
+      </div>
+      <div>
+        <p class="foot-title">Działy</p>
+        <ul>{nav.map((n) => <li><a href={u(n.href)}>{n.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <p class="foot-title">Serwis</p>
+        <ul>
+          <li><a href={u('/reklama/')}>Reklama i współpraca</a></li>
+          <li><a href={u('/o-nas/')}>O serwisie</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap fine">
+      <p>Dane o polach pochodzą ze stron klubów. Przed przyjazdem sprawdź aktualne informacje w klubie. Zdjęcia ilustracyjne: Pexels.</p>
+    </div></div>
+  </footer>
+  <script is:inline>document.getElementById('today').textContent = new Intl.DateTimeFormat('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());</script>
 </body>
 </html>
 
 <style is:global>
   :root {
-    --paper: #FBFAF7; --paper-2: #F3F0E8; --paper-3: #EFECE4; --ink: #161616; --ink-2: #3B3B3B;
-    --muted: #5C5C5C; --rule: #D9D6CC; --red: #B3261E; --red-dark: #9E2019; --white: #fff;
+    --paper: #FAF8F2; --paper-2: #F2EEE2; --paper-3: #ECE6D6; --ink: #15201A; --ink-2: #33403A;
+    --muted: #5B6660; --rule: #DCD6C6; --white: #fff;
+    --green-900: #0E3B2C; --green-800: #14482F; --green-700: #1E5E43; --green-600: #2E7D4F; --green-400: #6FAE5C;
+    --green-100: #E3EFE2; --sand: #E9DDB9; --sand-2: #F5EEDB; --sky: #DCEBF4; --sky-700: #24527A;
+    --red: #C8372D; --red-dark: #A3261E; --accent: var(--green-600);
+    --radius: 14px; --shadow: 0 1px 2px rgba(14,59,44,.06), 0 6px 20px rgba(14,59,44,.08);
     --serif: Newsreader, Georgia, "Times New Roman", serif; --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.6; }
-  a { color: var(--ink); }
-  a:hover { color: var(--red-dark); }
+  a { color: var(--green-700); }
+  a:hover { color: var(--green-600); }
+  img { max-width: 100%; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
   .muted { color: var(--muted); }
   h1, h2, h3 { font-family: var(--serif); line-height: 1.08; font-weight: 700; color: var(--ink); }
   h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 .4em; }
-  .kicker { color: var(--red); font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 8px; }
+  .kicker { color: var(--green-600); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: 1.2px; margin: 0 0 8px; }
   .lead { font-family: var(--serif); font-size: 1.3rem; line-height: 1.5; color: var(--ink-2); max-width: 760px; }
-  .section-head { border-top: 3px solid var(--ink); padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .section-head { border-top: 3px solid var(--green-900); padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   .section-head h2 { margin: 0; font-size: 1.9rem; }
-  .section-head a { font-size: .9rem; font-weight: 600; }
-  .masthead.home { padding-top: 20px; }
-  .masthead.compact { padding-top: 14px; }
-  .topline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: .82rem; color: var(--muted); }
-  .topline a { color: var(--muted); }
+  .section-head h2::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--green-400); margin-right: 10px; vertical-align: 4px; box-shadow: 0 0 0 4px var(--green-100); }
+  .section-head a { font-size: .9rem; font-weight: 600; text-decoration: none; }
+
+  .topbar { background: var(--green-900); color: #D5E4D9; font-size: .8rem; }
+  .topline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 7px; padding-bottom: 7px; }
+  .topline a { color: #D5E4D9; text-decoration: none; }
+  .topline a:hover { color: #fff; }
   .date::first-letter { text-transform: uppercase; }
   .date { display: inline-block; }
   .brandrow { text-align: center; }
-  .logo { font-family: var(--serif); font-weight: 700; text-decoration: none; color: var(--ink); letter-spacing: -2px; line-height: 1; }
-  .home .logo { display: inline-block; font-size: clamp(3.5rem, 9vw, 5.4rem); margin: 14px 0 12px; }
-  .compact .logo { display: inline-block; font-size: 2.6rem; margin: 4px 0 10px; }
-  .logo:hover { color: var(--ink); }
-  nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 28px; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 11px 0; }
-  nav a { text-decoration: none; font-size: .85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
-  nav a[aria-current="page"] { color: var(--red); }
+  .logo { display: inline-flex; align-items: center; gap: 12px; font-family: var(--serif); font-weight: 700; text-decoration: none; color: var(--green-900); letter-spacing: -2px; line-height: 1; }
+  .logo em { font-style: normal; color: var(--green-600); }
+  .logo:hover { color: var(--green-900); }
+  .logo .mark { width: 1em; height: 1em; flex: none; }
+  .home .logo { font-size: clamp(3.2rem, 8vw, 5rem); margin: 22px 0 6px; }
+  .compact .logo { font-size: 2.4rem; margin: 14px 0 12px; }
+  .tagline { margin: 0 0 18px; color: var(--muted); font-family: var(--serif); font-size: 1.15rem; }
+  .masthead nav { background: var(--green-800); }
+  .navrow { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 6px; }
+  .navrow a { color: #E9F1EB; text-decoration: none; font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 13px 14px 11px; border-bottom: 3px solid transparent; }
+  .navrow a:hover { color: #fff; background: rgba(255,255,255,.06); }
+  .navrow a[aria-current="page"] { color: #fff; border-bottom-color: var(--sand); }
   main { min-height: 60vh; }
-  .section { padding-top: 40px; padding-bottom: 40px; }
-  .site-footer { border-top: 3px solid var(--ink); margin-top: 56px; padding-top: 18px; padding-bottom: 40px; font-size: .92rem; }
-  .site-footer .logo.small { font-size: 1.6rem; letter-spacing: -1px; }
-  .site-footer p { margin: 6px 0; }
+  .section { padding-top: 44px; padding-bottom: 44px; }
+
+  .site-footer { margin-top: 64px; color: #D5E4D9; }
+  .site-footer .hills { display: block; width: 100%; height: 70px; }
+  .foot { background: var(--green-900); padding: 18px 0 36px; }
+  .foot .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+  @media (max-width: 700px) { .foot .cols { grid-template-columns: 1fr; } }
+  .foot a { color: #fff; text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+  .foot ul { list-style: none; margin: 0; padding: 0; }
+  .foot li { margin: 4px 0; }
+  .foot-title { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--sand); margin: 6px 0 8px; }
+  .site-footer .logo.small { font-size: 1.8rem; letter-spacing: -1px; color: #fff; }
+  .site-footer .logo.small em { color: var(--green-400); }
+  .foot .fine { margin-top: 24px; border-top: 1px solid rgba(255,255,255,.15); padding-top: 14px; color: #A9C1B2; }
   .fine { font-size: .82rem; }
-  .btn { display: inline-block; background: var(--ink); color: var(--paper); padding: 12px 20px; text-decoration: none; font-weight: 600; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
-  .btn:hover { background: var(--red-dark); color: var(--white); }
-  .note { border-left: 4px solid var(--red); background: var(--paper-2); padding: 14px 18px; }
+
+  .btn { display: inline-block; background: var(--green-700); color: #fff; padding: 12px 22px; text-decoration: none; border: 0; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; transition: background .15s; }
+  .btn:hover { background: var(--green-900); color: #fff; }
+  .btn.light { background: #fff; color: var(--green-900); }
+  .btn.light:hover { background: var(--sand-2); color: var(--green-900); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--green-100); color: var(--green-900); font-size: .85rem; font-weight: 600; text-decoration: none; }
+  .chip:hover { background: var(--sand); color: var(--green-900); }
+  .chip b { color: var(--green-600); }
+  .card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+  a.card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(14,59,44,.08), 0 12px 28px rgba(14,59,44,.14); color: inherit; }
+  a.card:hover h3 { color: var(--green-700); }
+  .card .media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--green-100); position: relative; }
+  .card .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .card h3 { margin: 0; font-size: 1.3rem; line-height: 1.2; }
+  .card p { margin: 0; }
+  .note { border-left: 4px solid var(--green-600); background: var(--green-100); padding: 14px 18px; border-radius: 0 10px 10px 0; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .banner { position: relative; border-radius: var(--radius); overflow: hidden; color: #fff; min-height: 260px; display: flex; align-items: flex-end; }
+  .banner > img, .banner > svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,30,22,0) 20%, rgba(8,30,22,.78) 100%); }
+  .banner .inner { position: relative; z-index: 1; padding: 28px 30px; max-width: 760px; }
+  .banner h1, .banner h2 { color: #fff; margin: 0 0 8px; }
+  .banner .kicker { color: var(--sand); }
+  .banner .lead { color: #EEF3EF; margin: 0; }
 </style>

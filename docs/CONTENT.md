@@ -59,3 +59,17 @@ Jeden obiekt na turniej:
 
 Na początek każdy nowy wpis i poradę agent dodaje z `approved: false` i prosi właściciela o akceptację.
 Treść z `approved: false` nie trafia na stronę.
+
+## Zdjęcia i grafiki
+
+- Zdjęcia: `src/assets/photos/<klucz>.jpg` (ok. 1270×760 px). Astro robi z nich WebP w kilku rozmiarach.
+- Wpis może wskazać zdjęcie polem `image: <klucz>` (np. `sprzet-driver`). Bez tego pola brane jest
+  zdjęcie domyślne dla rodzaju wpisu (`src/media.ts`). Porady mają zdjęcie według kategorii.
+- Logotypy pól: `src/assets/logos/<slug-pola>.png|svg|jpg|webp`. Gdy brak pliku, strona rysuje herb z inicjałami.
+- Zdjęcia pól: `src/assets/courses/<slug-pola>.jpg|webp`. Gdy brak, strona rysuje ilustrację pola.
+- Wolno dodawać tylko zdjęcia na wolnej licencji do użytku komercyjnego (np. Pexels) albo materiały
+  udostępnione przez klub lub producenta do publikacji. Nie kopiuj zdjęć z cudzych artykułów.
+- Zdjęcie produktu przy wpisie o sprzęcie: zdjęcie katalogowe producenta, z podpisem w polu
+  `imageCredit` (np. `"Driver TaylorMade Qi4D. Fot. TaylorMade"`). Gdy produktu jeszcze nie ma
+  w sprzedaży i producent nie pokazał zdjęć, zostaje zdjęcie ilustracyjne.
+- Zdjęcie pola ze strony klubu dostaje na stronie pola podpis „Fot. <nazwa klubu> (<strona>)”.

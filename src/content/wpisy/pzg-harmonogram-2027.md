@@ -2,6 +2,7 @@
 title: "PZG ogłosił terminy turniejów mistrzowskich na 2027 rok"
 description: "Ponad 20 turniejów od kwietnia do października, finały w soboty i jeden wspólny turniej dla juniorów, grupy 19–25 i mid-amatorów."
 kind: news
+image: pole-1
 date: 2026-10-09
 sources:
   - name: "Polski Związek Golfa: Harmonogram turniejów mistrzowskich 2027"

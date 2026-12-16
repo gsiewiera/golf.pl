@@ -26,6 +26,10 @@ const wpisy = defineCollection({
     kind: z.enum(['news', 'sprzet', 'ciekawostka']),
     date: z.coerce.date(),
     sources: z.array(source).min(1),
+    /** Nazwa zdjęcia z src/assets/photos/ (bez rozszerzenia). Bez niego: domyślne zdjęcie działu. */
+    image: z.string().optional(),
+    /** Podpis zdjęcia, np. „Fot. TaylorMade” przy zdjęciu produktu. Bez niego: „Zdjęcie ilustracyjne”. */
+    imageCredit: z.string().optional(),
     approved: z.boolean().default(true),
   }),
 });
