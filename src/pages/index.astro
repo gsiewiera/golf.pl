@@ -2,11 +2,16 @@
 import { u } from '../url';
 import Base from '../layouts/Base.astro';
 import AdSlot from '../components/AdSlot.astro';
+import Photo from '../components/Photo.astro';
+import CourseArt from '../components/CourseArt.astro';
+import CourseBadge from '../components/CourseBadge.astro';
 import courses from '../data/courses.json';
 import { regionSlug } from '../regions';
 import { getCollection } from 'astro:content';
 import calendar from '../data/calendar.json';
 import { dateRange } from '../dates';
+import { tipPhoto, postPhoto } from '../media';
+import { Image } from 'astro:assets';
 const byRegion = Object.entries(
   courses.reduce((acc, c) => ((acc[c.region] = (acc[c.region] ?? 0) + 1), acc), {} as Record<string, number>),
 ).sort((a, b) => b[1] - a[1]);
@@ -16,52 +21,45 @@ const tipIds = ['chwyt-golfowy', 'dlugi-drive-bez-silowania', 'putting-kontrola-
 const allTips = await getCollection('porady', (e) => e.data.approved);
 const tips = tipIds.map((id) => allTips.find((t) => t.id === id)).filter((t) => t !== undefined);
 const posts = (await getCollection('wpisy', (e) => e.data.approved)).sort((a, b) => +b.data.date - +a.data.date);
-const gear = posts.filter((p) => p.data.kind === 'sprzet').slice(0, 4);
+const gear = posts.filter((p) => p.data.kind === 'sprzet').slice(0, 3);
 const today = new Date().toISOString().slice(0, 10);
 const upcoming = calendar.events.filter((e) => e.end >= today && !e.start.startsWith(String(calendar.season - 1))).slice(0, 5);
+const mon = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
+const tile = (iso: string) => ({ d: Number(iso.slice(8, 10)), m: mon[Number(iso.slice(5, 7)) - 1] });
 ---
 <Base title="Golf.pl">
-  <section class="wrap top">
-    <article class="lead-story">
-      <a href={u('/pola/')} class="plain">
-        <svg class="art" viewBox="0 0 800 420" role="img" aria-label="Ilustracja: pole golfowe z flagą na greenie">
-          <rect width="800" height="420" fill="#E4E1D8" />
-          <path d="M0 260 C160 200 300 300 480 240 S720 180 800 210 L800 420 L0 420 Z" fill="#C9D3C2" />
-          <path d="M0 320 C200 280 420 360 800 300 L800 420 L0 420 Z" fill="#AFC0A6" />
-          <ellipse cx="560" cy="250" rx="110" ry="30" fill="#93AC88" />
-          <line x1="570" y1="120" x2="570" y2="250" stroke="#161616" stroke-width="4" />
-          <path d="M570 120 L625 138 L570 156 Z" fill="#B3261E" />
-          <circle cx="250" cy="350" r="9" fill="#FBFAF7" stroke="#161616" stroke-width="2" />
-        </svg>
+  <section class="wrap hero-wrap">
+    <div class="hero">
+      <Photo name="hero-pole" alt="Pagórkowate pole golfowe z wijącą się ścieżką i graczami przy wózku" eager sizes="(max-width: 1200px) 100vw, 1150px" />
+      <div class="hero-in">
         <p class="kicker">Przewodnik · Pola golfowe</p>
-        <h1>{courses.length} pól golfowych w Polsce: gdzie zagrać w każdym regionie</h1>
+        <h1>{courses.length} pól golfowych w Polsce. Gdzie zagrać w tym sezonie?</h1>
         <p class="lead">Od linksów nad Bałtykiem po pola pod Krakowem i Wrocławiem. Sprawdź, ile dołków ma pole, gdzie leży i czy przyjmie Cię bez handicapu.</p>
-      </a>
-    </article>
-    <aside class="rail">
-      <div class="finder">
-        <label class="rail-title" for="finder-q">Znajdź pole</label>
-        <input id="finder-q" type="search" placeholder="Nazwa pola lub miasto" autocomplete="off" />
-        <ul id="finder-results" class="finder-results" hidden></ul>
+        <div class="finder">
+          <label class="sr-only" for="finder-q">Znajdź pole</label>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2" /><path d="M16.5 16.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+          <input id="finder-q" type="search" placeholder="Szukaj pola: nazwa lub miasto" autocomplete="off" />
+          <ul id="finder-results" class="finder-results" hidden></ul>
+        </div>
       </div>
-      <p class="rail-title">Pola według regionu</p>
-      <ul class="regions">
-        {byRegion.map(([r, n]) => (
-          <li><a href={u(`/wojewodztwo/${regionSlug(r)}/`)}>{r}</a><span>{n}</span></li>
-        ))}
-      </ul>
-      <div class="rail-ad"><AdSlot slot="home-rail" /></div>
-    </aside>
+    </div>
+    <div class="regions" aria-label="Pola według województw">
+      {byRegion.map(([r, n]) => <a class="chip" href={u(`/wojewodztwo/${regionSlug(r)}/`)}>{r} <b>{n}</b></a>)}
+    </div>
   </section>
 
   <section class="wrap section">
     <div class="section-head"><h2>Warto zagrać</h2><a href={u('/pola/')}>Wszystkie pola →</a></div>
-    <div class="cols4">
+    <div class="cards4">
       {picks.map((c) => (
-        <a class="pick" href={u(`/pola/${c.slug}/`)}>
-          <p class="kicker">{c.region}</p>
-          <h3>{c.name}</h3>
-          <p class="muted">{c.town} · {c.holes} dołków{c.par && ` · par ${c.par}`}</p>
+        <a class="card pick" href={u(`/pola/${c.slug}/`)}>
+          <div class="media"><CourseArt slug={c.slug} name={c.name} region={c.region} sizes="(max-width: 860px) 100vw, 300px" /></div>
+          <CourseBadge slug={c.slug} name={c.name} region={c.region} size={52} class="on-card" />
+          <div class="body">
+            <p class="kicker">{c.region}</p>
+            <h3>{c.name}</h3>
+            <p class="muted small">{c.town} · {c.holes} dołków{c.par && ` · par ${c.par}`}</p>
+          </div>
         </a>
       ))}
     </div>
@@ -72,29 +70,73 @@ const upcoming = calendar.events.filter((e) => e.end >= today && !e.start.starts
   <section class="wrap section cols2">
     <div>
       <div class="section-head"><h2>Pole tygodnia</h2></div>
-      <p class="kicker spaced">{weekly.region}</p>
-      <h3 class="big"><a href={u(`/pola/${weekly.slug}/`)} class="plain">{weekly.name}</a></h3>
-      <p class="muted">{weekly.town} · {weekly.holes} dołków · par {weekly.par}</p>
-      <p>{weekly.description}</p>
-      <a class="btn" href={u(`/pola/${weekly.slug}/`)}>Zobacz pole</a>
+      <a class="card weekly" href={u(`/pola/${weekly.slug}/`)}>
+        <div class="media"><CourseArt slug={weekly.slug} name={weekly.name} region={weekly.region} /></div>
+        <div class="body">
+          <div class="title-row">
+            <CourseBadge slug={weekly.slug} name={weekly.name} region={weekly.region} size={48} />
+            <div>
+              <p class="kicker">{weekly.region}</p>
+              <h3 class="big">{weekly.name}</h3>
+            </div>
+          </div>
+          <p class="muted small">{weekly.town} · {weekly.holes} dołków · par {weekly.par}</p>
+          <p>{weekly.description}</p>
+          <span class="btn">Zobacz pole</span>
+        </div>
+      </a>
     </div>
     <div>
       <div class="section-head"><h2>Kalendarz turniejów</h2><a href={u('/kalendarz/')}>Kalendarz →</a></div>
-      <ul class="headlines">{upcoming.map((e) => (
-        <li><span class="soon">{dateRange(e.start, e.end)} · {e.scope === 'polska' ? 'Polska' : 'Świat'}</span>{e.name}</li>
-      ))}</ul>
+      <ul class="events">{upcoming.map((e) => {
+        const t = tile(e.start);
+        return (
+          <li>
+            <span class:list={['tile', e.scope === 'polska' ? 'pl' : 'world']}><b>{t.d}</b>{t.m}</span>
+            <span><span class="soon">{dateRange(e.start, e.end)} · {e.scope === 'polska' ? 'Polska' : 'Świat'}</span>{e.name}</span>
+          </li>
+        );
+      })}</ul>
     </div>
   </section>
 
-  <section class="wrap section cols2">
-    <div>
-      <div class="section-head"><h2>Porady</h2><a href={u('/porady/')}>Porady →</a></div>
-      <ul class="headlines">{tips.map((t) => <li><span class="soon">{t.data.category}</span><a class="plain" href={u(`/porady/${t.id}/`)}>{t.data.title}</a></li>)}</ul>
+  <section class="wrap section">
+    <div class="section-head"><h2>Porady</h2><a href={u('/porady/')}>Wszystkie porady →</a></div>
+    <div class="cards4">
+      {tips.map((t) => (
+        <a class="card" href={u(`/porady/${t.id}/`)}>
+          <div class="media"><Photo name={tipPhoto[t.data.category]} alt="" sizes="(max-width: 860px) 100vw, 300px" /><span class="cat">{t.data.category}</span></div>
+          <div class="body"><h3>{t.data.title}</h3><p class="muted small">{t.data.description}</p></div>
+        </a>
+      ))}
     </div>
+  </section>
+
+  <section class="wrap">
+    <a class="banner trips" href={u('/wyjazdy/')}>
+      <Photo name="wyjazd-1" alt="Green z bunkrami na nadmorskim polu golfowym" sizes="(max-width: 1200px) 100vw, 1150px" />
+      <div class="inner">
+        <p class="kicker">Wyjazdy</p>
+        <h2>Golf z noclegiem w Polsce i wyjazdy na ciepłe pola</h2>
+        <p class="lead">Pola, na których przenocujesz tuż przy pierwszym tee, i pakiety od biur specjalizujących się w golfie.</p>
+        <span class="btn light">Zobacz wyjazdy</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="wrap section cols-gear">
     <div>
-      <div class="section-head"><h2>Sprzęt</h2><a href={u('/sprzet/')}>Sprzęt →</a></div>
-      <ul class="headlines">{gear.map((p) => <li><span class="soon">Sprzęt</span><a class="plain" href={u(`/aktualnosci/${p.id}/`)}>{p.data.title}</a></li>)}</ul>
+      <div class="section-head"><h2>Sprzęt</h2><a href={u('/sprzet/')}>Nowości sprzętowe →</a></div>
+      <div class="cards3">
+        {gear.map((p) => (
+          <a class="card" href={u(`/aktualnosci/${p.id}/`)}>
+            <div class="media"><Image src={postPhoto(p.data)} alt="" widths={[400, 700]} sizes="(max-width: 860px) 100vw, 280px" class="fill" /></div>
+            <div class="body"><p class="kicker">Sprzęt</p><h3>{p.data.title}</h3></div>
+          </a>
+        ))}
+      </div>
     </div>
+    <aside class="rail-ad"><AdSlot slot="home-rail" /></aside>
   </section>
   <script is:inline define:vars={{ index: courses.map((c) => ({ n: c.name, t: c.town ?? '', r: c.region, h: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/pola/${c.slug}/` })) }}>
     const q = document.getElementById('finder-q');
@@ -119,38 +161,51 @@ const upcoming = calendar.events.filter((e) => e.end >= today && !e.start.starts
 </Base>
 
 <style>
-  .top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; padding-top: 32px; }
-  @media (max-width: 860px) { .top { grid-template-columns: 1fr; } }
-  .plain { text-decoration: none; color: inherit; }
-  .plain:hover h1, .plain:hover { color: var(--red-dark); }
-  .art { display: block; width: 100%; height: auto; margin-bottom: 18px; }
-  .lead-story h1 { margin: 0; }
-  .lead-story .lead { margin-top: 14px; }
-  .rail { border-left: 1px solid var(--rule); padding-left: 28px; }
-  @media (max-width: 860px) { .rail { border-left: 0; padding-left: 0; border-top: 3px solid var(--ink); padding-top: 12px; } }
-  .rail-title { margin: 0 0 6px; font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; }
-  .finder { margin-bottom: 24px; position: relative; }
-  .finder .rail-title { display: block; }
-  .finder input { width: 100%; padding: 12px 14px; border: 1px solid var(--ink); border-radius: 0; font: inherit; background: var(--white); }
-  .finder-results { list-style: none; margin: 0; padding: 0; border: 1px solid var(--ink); border-top: 0; background: var(--white); }
-  .finder-results li { border-top: 1px solid var(--rule); }
-  .finder-results a { display: flex; flex-direction: column; padding: 10px 14px; text-decoration: none; font-family: var(--serif); font-weight: 700; font-size: 1.05rem; }
+  .hero-wrap { padding-top: 28px; }
+  .hero { position: relative; border-radius: 18px; overflow: visible; min-height: 470px; display: flex; align-items: flex-end; color: #fff; }
+  .hero > :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 18px; }
+  .hero::after { content: ""; position: absolute; inset: 0; border-radius: 18px; background: linear-gradient(90deg, rgba(8,30,22,.82) 0%, rgba(8,30,22,.55) 45%, rgba(8,30,22,0) 75%); pointer-events: none; }
+  .hero-in { position: relative; z-index: 2; padding: 40px 44px; max-width: 660px; }
+  @media (max-width: 700px) { .hero-in { padding: 28px 22px; } .hero::after { background: linear-gradient(180deg, rgba(8,30,22,.35), rgba(8,30,22,.85)); } }
+  .hero h1 { color: #fff; font-size: clamp(2rem, 4.4vw, 3.2rem); margin: 0 0 12px; }
+  .hero .kicker { color: var(--sand); }
+  .hero .lead { color: #EAF1EC; font-size: 1.15rem; margin: 0 0 22px; }
+  .finder { position: relative; max-width: 520px; color: var(--ink); }
+  .finder .ico { position: absolute; left: 18px; top: 15px; width: 22px; height: 22px; color: var(--green-700); }
+  .finder input { width: 100%; padding: 15px 18px 15px 52px; border: 0; border-radius: 999px; font: inherit; font-size: 1.02rem; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.25); outline-offset: 3px; }
+  .finder input:focus { outline: 3px solid var(--sand); }
+  .finder-results { position: absolute; left: 0; right: 0; top: calc(100% + 8px); list-style: none; margin: 0; padding: 6px 0; background: #fff; border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.25); z-index: 5; }
+  .finder-results li + li { border-top: 1px solid var(--rule); }
+  .finder-results a { display: flex; flex-direction: column; padding: 10px 18px; text-decoration: none; font-family: var(--serif); font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+  .finder-results a:hover { background: var(--green-100); }
   .finder-results a span { font-family: var(--sans); font-weight: 400; font-size: .82rem; color: var(--muted); }
-  .finder-results .none { padding: 10px 14px; color: var(--muted); font-size: .9rem; }
-  .regions { list-style: none; margin: 0; padding: 0; }
-  .regions li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); padding: 10px 0; font-family: var(--serif); font-size: 1.2rem; }
-  .regions a { text-decoration: none; }
-  .regions span { font-family: var(--sans); font-weight: 700; color: var(--red); font-size: .95rem; }
-  .rail-ad { margin-top: 28px; }
-  .cols4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 18px; }
-  .pick { text-decoration: none; color: inherit; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
-  .pick h3 { margin: 0 0 6px; font-size: 1.4rem; }
-  .pick:hover h3 { color: var(--red-dark); }
-  .pick p { margin: 0; }
+  .finder-results .none { padding: 10px 18px; color: var(--muted); font-size: .9rem; }
+  .regions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .small { font-size: .9rem; }
+  .cards4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; margin-top: 20px; }
+  .cards3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; margin-top: 20px; }
+  .pick { position: relative; }
+  .pick :global(.on-card) { position: absolute; left: 16px; top: calc((100% * 0) + 0px); margin-top: calc(56.25% - 0px); transform: translateY(-62%); }
+  .pick .body { padding-top: 34px; }
+  .media .cat { position: absolute; left: 12px; bottom: 12px; background: rgba(14,59,44,.88); color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
+  .media :global(.fill) { width: 100%; height: 100%; object-fit: cover; display: block; }
   .cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
-  .spaced { margin-top: 16px; }
-  h3.big { font-size: 1.9rem; margin: 0 0 4px; }
-  .headlines { list-style: none; margin: 0; padding: 0; }
-  .headlines li { border-bottom: 1px solid var(--rule); padding: 14px 0; font-family: var(--serif); font-size: 1.25rem; line-height: 1.25; }
-  .soon { display: block; font-family: var(--sans); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+  .weekly { margin-top: 20px; }
+  .weekly .media { aspect-ratio: 2 / 1; }
+  .title-row { display: flex; gap: 14px; align-items: center; }
+  .title-row .kicker { margin: 0 0 2px; }
+  h3.big { font-size: 1.8rem; margin: 0; }
+  .weekly .btn { align-self: flex-start; margin-top: 6px; }
+  .events { list-style: none; margin: 12px 0 0; padding: 0; }
+  .events li { display: flex; gap: 16px; align-items: center; border-bottom: 1px solid var(--rule); padding: 13px 0; font-family: var(--serif); font-size: 1.2rem; line-height: 1.25; }
+  .tile { flex: none; width: 58px; height: 62px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--sans); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .tile b { font-size: 1.5rem; line-height: 1; }
+  .tile.pl { background: var(--green-700); color: #fff; }
+  .tile.world { background: var(--sky); color: var(--sky-700); }
+  .soon { display: block; font-family: var(--sans); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 3px; }
+  .trips { min-height: 340px; text-decoration: none; margin-top: 8px; }
+  .trips .btn { margin-top: 16px; }
+  .cols-gear { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+  @media (max-width: 960px) { .cols-gear { grid-template-columns: 1fr; } }
+  .rail-ad { padding-top: 64px; }
 </style>

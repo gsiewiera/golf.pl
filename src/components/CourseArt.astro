@@ -1,0 +1,68 @@
+---
+// Grafika pola: prawdziwe zdjęcie (src/assets/courses/<slug>.*), a dopóki go nie mamy,
+// ilustracja dołka. Wariant (pora dnia, drzewa, woda, bunkry) zależy od sluga, więc każde
+// pole wygląda trochę inaczej, ale zawsze tak samo.
+import { Image } from 'astro:assets';
+import { coursePhoto, seed } from '../media';
+
+interface Props { slug: string; name: string; region: string; class?: string; eager?: boolean; widths?: number[]; sizes?: string }
+const { slug, name, region, class: cls, eager = false, widths = [480, 800, 1200], sizes = '(max-width: 860px) 100vw, 50vw' } = Astro.props;
+const real = coursePhoto(slug);
+
+let r = seed(slug);
+const rnd = () => ((r = Math.imul(r ^ (r >>> 15), 2246822507) ^ Math.imul(r ^ (r >>> 13), 3266489909)), ((r >>>= 0) % 1000) / 1000);
+const skies = [
+  ['#BFDDF0', '#EAF4FA'], // dzień
+  ['#F6C9A0', '#FBEBD8'], // wieczór
+  ['#CFE3D7', '#F1F6EE'], // poranek
+  ['#A9CBE6', '#E3EEF6'], // pogodnie
+];
+const [sky1, sky2] = skies[Math.floor(rnd() * skies.length)];
+const coast = ['zachodniopomorskie', 'pomorskie'].includes(region);
+const lake = !coast && rnd() > 0.55;
+const hill = 160 + rnd() * 40;
+const greenX = 470 + rnd() * 160;
+const trees = Array.from({ length: 7 + Math.floor(rnd() * 5) }, () => ({ x: rnd() * 800, s: 0.7 + rnd() * 0.7, d: rnd() > 0.5 }));
+const sun = { x: 120 + rnd() * 560, y: 60 + rnd() * 40 };
+const uid = `ca${seed(slug).toString(36)}`;
+---
+{real ? (
+  <Image src={real} alt={`Pole golfowe ${name}`} widths={widths} sizes={sizes} class:list={['art', cls]} loading={eager ? 'eager' : 'lazy'} />
+) : (
+  <svg class:list={['art', cls]} viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label={`Ilustracja pola golfowego ${name}`}>
+    <defs>
+      <linearGradient id={`${uid}s`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color={sky1} /><stop offset="1" stop-color={sky2} /></linearGradient>
+      <linearGradient id={`${uid}f`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FAE5C" /><stop offset="1" stop-color="#3E8B4A" /></linearGradient>
+    </defs>
+    <rect width="800" height="450" fill={`url(#${uid}s)`} />
+    <circle cx={sun.x} cy={sun.y} r="34" fill="#FFF6D8" opacity=".9" />
+    {coast && <rect y={hill + 10} width="800" height="40" fill="#5D9CC4" />}
+    <path d={`M0 ${hill + 30} C150 ${hill - 20} 300 ${hill + 40} 460 ${hill + 5} S700 ${hill - 25} 800 ${hill + 10} L800 450 L0 450 Z`} fill="#2F6B3B" />
+    {trees.filter((t) => t.d).map((t) => (
+      <g transform={`translate(${t.x} ${hill + 22}) scale(${t.s})`}>
+        <rect x="-3" y="0" width="6" height="22" fill="#3B2F22" />
+        <path d="M0 -46 L20 4 L-20 4 Z" fill="#1F4D2E" />
+      </g>
+    ))}
+    <path d={`M0 ${hill + 90} C200 ${hill + 40} 380 ${hill + 120} 560 ${hill + 70} S760 ${hill + 50} 800 ${hill + 60} L800 450 L0 450 Z`} fill={`url(#${uid}f)`} />
+    <path d={`M-20 450 C160 ${hill + 170} 320 ${hill + 140} ${greenX - 60} ${hill + 112} L${greenX + 80} ${hill + 112} C${greenX + 40} ${hill + 170} 420 ${hill + 230} 380 450 Z`} fill="#8CC56E" opacity=".65" />
+    {lake && <ellipse cx={greenX - 210} cy={hill + 150} rx="90" ry="20" fill="#6FB0D6" />}
+    <ellipse cx={greenX} cy={hill + 115} rx="78" ry="17" fill="#A6D883" />
+    <ellipse cx={greenX + 95} cy={hill + 128} rx="34" ry="9" fill="#EADCB4" />
+    <ellipse cx={greenX - 120} cy={hill + 175} rx="44" ry="11" fill="#EADCB4" />
+    <line x1={greenX + 10} y1={hill + 40} x2={greenX + 10} y2={hill + 116} stroke="#F7F7F2" stroke-width="3" />
+    <path d={`M${greenX + 10} ${hill + 40} L${greenX + 46} ${hill + 51} L${greenX + 10} ${hill + 62} Z`} fill="#D2382B" />
+    {trees.filter((t) => !t.d).map((t) => (
+      <g transform={`translate(${t.x} ${hill + 86}) scale(${t.s})`}>
+        <rect x="-3" y="0" width="6" height="18" fill="#3B2F22" />
+        <circle cx="0" cy="-12" r="18" fill="#2A6236" />
+        <circle cx="-9" cy="-4" r="12" fill="#2F6B3B" />
+      </g>
+    ))}
+    <circle cx="210" cy="410" r="7" fill="#fff" stroke="#9AA39A" stroke-width="1" />
+  </svg>
+)}
+
+<style>
+  .art { display: block; width: 100%; height: 100%; object-fit: cover; }
+</style>

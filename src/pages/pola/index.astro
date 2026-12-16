@@ -5,14 +5,20 @@ import AdSlot from '../../components/AdSlot.astro';
 import CourseList from '../../components/CourseList.astro';
 import courses from '../../data/courses.json';
 import { regions } from '../../regions';
+import Photo from '../../components/Photo.astro';
 ---
 <Base title="Pola golfowe w Polsce" description={`Katalog ${courses.length} pól golfowych w Polsce według województw: lokalizacja, liczba dołków, par i strona klubu.`}>
   <section class="wrap section">
-    <p class="kicker">Przewodnik</p>
-    <h1>Pola golfowe w Polsce</h1>
-    <p class="lead">{courses.length} pól i klubów w {regions.length} województwach.</p>
+    <div class="banner">
+      <Photo name="pole-2" alt="Green otoczony drzewami widziany z lotu ptaka" eager sizes="(max-width: 1200px) 100vw, 1150px" />
+      <div class="inner">
+        <p class="kicker">Przewodnik</p>
+        <h1>Pola golfowe w Polsce</h1>
+        <p class="lead">{courses.length} pól i klubów w {regions.length} województwach.</p>
+      </div>
+    </div>
     <nav class="jump" aria-label="Województwa">
-      {regions.map((r) => <a href={`#${r.slug}`}>{r.name} <span>{r.courses.length}</span></a>)}
+      {regions.map((r) => <a class="chip" href={`#${r.slug}`}>{r.name} <b>{r.courses.length}</b></a>)}
     </nav>
     <div class="top-ad"><AdSlot slot="courses-top" /></div>
     {regions.map((r) => (
@@ -25,9 +31,8 @@ import { regions } from '../../regions';
 </Base>
 
 <style>
-  .jump { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: flex-start; border: 0; border-top: 3px solid var(--ink); padding: 16px 0 0; margin-top: 24px; }
-  .jump a { text-transform: none; letter-spacing: 0; font-family: var(--serif); font-size: 1.1rem; font-weight: 500; }
-  .jump span { font-family: var(--sans); color: var(--red); font-weight: 700; font-size: .85rem; }
+  .banner { min-height: 300px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; background: none; margin-top: 20px; }
   .top-ad { margin: 28px 0 8px; }
   .region { margin-top: 36px; scroll-margin-top: 16px; }
 </style>

@@ -48,12 +48,13 @@ const [w, h] = def.size.split('x').map(Number);
   .ad-item, .ad-house { display: flex; text-decoration: none; color: var(--ink); }
   .ad-item img { width: 100%; height: auto; display: block; }
   .ad-text, .ad-house { flex-direction: column; justify-content: center; gap: 4px; min-height: min(var(--ad-h), 250px);
-    border-top: 3px solid var(--red); padding: 18px; background: var(--paper-3); border: 1px solid var(--rule); width: 100%; }
+    padding: 18px 22px; background: var(--sand-2); border: 1px dashed var(--sand); border-radius: 12px; width: 100%; }
+  .ad-item img { border-radius: 12px; }
   .ad-text { display: flex; }
   .ad-text strong, .ad-house strong { font-family: var(--serif); font-size: 1.25rem; line-height: 1.2; }
   .ad-text em { font-style: normal; font-size: .8rem; color: var(--muted); }
   .ad-house { min-height: 120px; }
   .ad-house span { font-size: .9rem; color: var(--muted); }
-  .ad-house:hover strong { color: var(--red-dark); }
+  .ad-house:hover strong { color: var(--green-700); }
   [hidden] { display: none !important; }
 </style>

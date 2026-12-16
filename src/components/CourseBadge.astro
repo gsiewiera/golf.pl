@@ -1,0 +1,41 @@
+---
+// Herb pola: prawdziwy logotyp klubu (src/assets/logos/<slug>.*) albo, dopóki go nie mamy,
+// spójna tarcza z inicjałami w kolorach regionu.
+import { Image } from 'astro:assets';
+import { courseLogo, seed } from '../media';
+
+interface Props { slug: string; name: string; region: string; size?: number; class?: string }
+const { slug, name, region, size = 64, class: cls } = Astro.props;
+const logo = courseLogo(slug);
+
+const stop = new Set(['golf', 'club', 'klub', 'golfowy', 'country', 'resort', 'park', '&', 'and', 'gc', 'g&cc', 'cc', 'i', 'polana']);
+const words = name.replace(/[„”"()]/g, '').split(/\s+/).filter((w) => !stop.has(w.toLowerCase()));
+const initials = (words.length >= 2 ? words[0][0] + words[1][0] : (words[0] ?? name).slice(0, 2)).toUpperCase();
+
+const palettes = [
+  ['#0E3B2C', '#E9DDB9'], ['#1E5E43', '#F4EBD3'], ['#24527A', '#F3EEDF'], ['#2F6B3B', '#E9DDB9'],
+  ['#7A2E26', '#F3E7CF'], ['#14463A', '#D9C38F'], ['#3D5A2A', '#EFE6CC'], ['#203F5C', '#E6D7AE'],
+];
+const [bg, fg] = palettes[seed(region) % palettes.length];
+---
+<span class:list={['badge', cls, { logo: !!logo }]} style={`--s:${size}px`} title={name}>
+  {logo ? (
+    <Image src={logo} alt={`Logo: ${name}`} width={size * 2} densities={[1]} loading="lazy" />
+  ) : (
+    <svg viewBox="0 0 100 116" role="img" aria-label={`Herb: ${name}`}>
+      <path d="M50 3 L94 16 V58 C94 86 74 104 50 113 C26 104 6 86 6 58 V16 Z" fill={bg} />
+      <path d="M50 10 L87 21 V58 C87 82 70 97 50 105 C30 97 13 82 13 58 V21 Z" fill="none" stroke={fg} stroke-width="2" opacity=".7" />
+      <line x1="62" y1="24" x2="62" y2="46" stroke={fg} stroke-width="2.5" />
+      <path d="M62 24 L76 29 L62 34 Z" fill="#D2382B" />
+      <ellipse cx="62" cy="47" rx="9" ry="2.4" fill={fg} opacity=".55" />
+      <text x="50" y="82" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-weight="700" font-size="30" fill={fg}>{initials}</text>
+    </svg>
+  )}
+</span>
+
+<style>
+  .badge { display: inline-flex; width: var(--s); height: calc(var(--s) * 1.16); flex: none; align-items: center; justify-content: center; }
+  .badge svg { width: 100%; height: 100%; filter: drop-shadow(0 2px 4px rgba(0,0,0,.18)); }
+  .badge.logo { height: var(--s); background: #fff; border-radius: 12px; padding: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  .badge.logo :global(img) { width: 100%; height: 100%; object-fit: contain; }
+</style>

@@ -2,6 +2,7 @@
 title: "Krótsze kije i wolniejsze drivery dla zawodowców? Nowe propozycje USGA i R&A"
 description: "Federacje proponują zaostrzenie limitów sprzętu w elitarnych turniejach od sezonu 2028. Amatorów zmiany nie dotyczą."
 kind: sprzet
+image: sprzet-pilka
 date: 2026-09-30
 sources:
   - name: "Golf Digest: USGA, R&A propose equipment Model Local Rules"

@@ -2,6 +2,7 @@
 title: "Drivery na 2027 rok: Callaway i Cobra stawiają na druk 3D"
 description: "Na liście zatwierdzonego sprzętu USGA pojawiło się sześć driverów Callaway Quantum 2 i nowa rodzina Cobra SVT. Cobra zapowiada premierę w styczniu."
 kind: sprzet
+image: sprzet-kije
 date: 2026-12-01
 sources:
   - name: "Golf Digest: 3D-printed drivers from Callaway and Cobra hit USGA conforming list"

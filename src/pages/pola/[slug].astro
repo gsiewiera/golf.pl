@@ -3,12 +3,16 @@ import { u } from '../../url';
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import courses from '../../data/courses.json';
+import CourseArt from '../../components/CourseArt.astro';
+import CourseBadge from '../../components/CourseBadge.astro';
+import { coursePhoto } from '../../media';
 export function getStaticPaths() {
   return courses.map((c) => ({ params: { slug: c.slug }, props: { c } }));
 }
 const { c } = Astro.props;
 const nearby = courses.filter((x) => x.region === c.region && x.slug !== c.slug);
 const mapQuery = encodeURIComponent(c.address ?? `${c.name} ${c.town ?? ''}`);
+const realPhoto = !!coursePhoto(c.slug);
 const site = c.website?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 const facts = [
   { label: 'Dołki', value: c.holes },
@@ -23,11 +27,22 @@ const jsonLd = {
 };
 ---
 <Base title={`${c.name}: pole golfowe, ${c.town ?? c.region}`} description={`${c.name} (${c.town ?? c.region}). ${c.description}`} jsonLd={jsonLd}>
+  <div class="wrap">
+    <figure class="cover">
+      <CourseArt slug={c.slug} name={c.name} region={c.region} eager sizes="(max-width: 1200px) 100vw, 1150px" />
+      {!realPhoto && <figcaption>Ilustracja. Zdjęcia pola dodamy wkrótce.</figcaption>}
+    </figure>
+  </div>
   <div class="wrap layout">
     <article class="main">
       <p class="crumbs"><a href={u('/pola/')}>Pola golfowe</a> / {c.region}</p>
-      <p class="kicker">Pole golfowe · {c.region}</p>
-      <h1>{c.name}</h1>
+      <div class="head">
+        <CourseBadge slug={c.slug} name={c.name} region={c.region} size={84} />
+        <div>
+          <p class="kicker">Pole golfowe · {c.region}</p>
+          <h1>{c.name}</h1>
+        </div>
+      </div>
       <p class="lead">{c.description}</p>
       <dl class="facts">
         {facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value ?? '–'}</dd></div>)}
@@ -53,24 +68,30 @@ const jsonLd = {
 </Base>
 
 <style>
-  .layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; padding-top: 32px; }
+  .cover { position: relative; margin: 28px 0 0; aspect-ratio: 3.2 / 1; border-radius: 18px; overflow: hidden; background: var(--green-100); }
+  @media (max-width: 700px) { .cover { aspect-ratio: 2 / 1; } }
+  .cover figcaption { position: absolute; right: 12px; bottom: 10px; font-size: .72rem; color: #fff; background: rgba(14,59,44,.7); padding: 3px 9px; border-radius: 999px; }
+  .head { display: flex; gap: 20px; align-items: center; margin-bottom: 18px; }
+  .head h1 { margin: 0; }
+  .layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; padding-top: 28px; }
   @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
   .crumbs { font-size: .85rem; color: var(--muted); margin: 0 0 18px; }
   .crumbs a { color: var(--muted); }
   .main .lead { margin: 0 0 28px; }
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; border-top: 3px solid var(--ink); margin: 0 0 24px; }
-  .facts div { border-bottom: 1px solid var(--rule); padding: 14px 16px 14px 0; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 0 0 24px; }
+  .facts div { background: var(--white); border-radius: 12px; box-shadow: var(--shadow); padding: 14px 16px; border-top: 4px solid var(--green-400); }
   .facts dt { font-size: .72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
   .facts dd { margin: 4px 0 0; font-family: var(--serif); font-size: 1.35rem; line-height: 1.2; }
   .actions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
   .link { font-weight: 600; }
   .rail { border-left: 1px solid var(--rule); padding-left: 28px; }
   @media (max-width: 860px) { .rail { border-left: 0; padding-left: 0; } }
-  .rail-title { margin: 0 0 6px; font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; border-top: 3px solid var(--ink); padding-top: 10px; }
+  .rail-title { margin: 0 0 6px; font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; border-top: 3px solid var(--green-900); padding-top: 10px; }
   .spaced { margin-top: 28px; }
   .nearby { list-style: none; margin: 0; padding: 0; }
   .nearby li { border-bottom: 1px solid var(--rule); padding: 10px 0; display: flex; flex-direction: column; }
-  .nearby a { font-family: var(--serif); font-size: 1.15rem; text-decoration: none; font-weight: 700; }
+  .nearby a { font-family: var(--serif); font-size: 1.15rem; text-decoration: none; font-weight: 700; color: var(--ink); }
+  .nearby a:hover { color: var(--green-700); }
   .nearby .muted { font-size: .85rem; }
   .rail-ad { margin-top: 28px; }
   .small { font-size: .9rem; }

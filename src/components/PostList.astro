@@ -3,6 +3,8 @@ import type { CollectionEntry } from 'astro:content';
 import { u } from '../url';
 import { longDate } from '../dates';
 import { kindLabel } from '../kinds';
+import { Image } from 'astro:assets';
+import { postPhoto } from '../media';
 
 interface Props { posts: CollectionEntry<'wpisy'>[]; showKind?: boolean }
 const { posts, showKind = true } = Astro.props;
@@ -11,9 +13,12 @@ const { posts, showKind = true } = Astro.props;
   {posts.map((p) => (
     <li>
       <a href={u(`/aktualnosci/${p.id}/`)}>
+        <Image src={postPhoto(p.data)} alt="" widths={[240, 480]} sizes="200px" class="thumb" />
+        <div>
         <p class="kicker">{showKind && `${kindLabel[p.data.kind]} · `}{longDate(p.data.date)}</p>
         <h3>{p.data.title}</h3>
         <p class="muted">{p.data.description}</p>
+        </div>
       </a>
     </li>
   ))}
@@ -22,9 +27,11 @@ const { posts, showKind = true } = Astro.props;
 <style>
   .posts { list-style: none; margin: 0; padding: 0; }
   .posts li { border-bottom: 1px solid var(--rule); }
-  .posts a { display: block; padding: 18px 0; text-decoration: none; color: inherit; }
-  .posts h3 { margin: 0 0 6px; font-size: 1.5rem; }
-  .posts a:hover h3 { color: var(--red-dark); }
+  .posts a { display: grid; grid-template-columns: clamp(110px, 32%, 200px) 1fr; gap: 20px; align-items: start; padding: 18px 0; text-decoration: none; color: inherit; }
+  @media (max-width: 560px) { .posts a { grid-template-columns: 110px 1fr; gap: 14px; } .posts h3 { font-size: 1.2rem !important; } .posts .muted { display: none; } }
+  .posts :global(.thumb) { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 12px; display: block; }
+  .posts h3 { margin: 0 0 6px; font-size: 1.45rem; }
+  .posts a:hover h3 { color: var(--green-700); }
   .posts p { margin: 0; }
   .posts .kicker { margin-bottom: 6px; }
 </style>

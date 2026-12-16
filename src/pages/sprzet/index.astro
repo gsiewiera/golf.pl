@@ -1,19 +1,26 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
 import PostList from '../../components/PostList.astro';
 
 const posts = (await getCollection('wpisy', (e) => e.data.approved && e.data.kind === 'sprzet')).sort((a, b) => +b.data.date - +a.data.date);
 ---
 <Base title="Nowości sprzętowe" description="Nowe drivery, żelaza, puttery, piłki i gadżety golfowe. Co wypuścili producenci, co zmieniają przepisy i czy warto.">
-  <section class="wrap section narrow">
-    <p class="kicker">Sprzęt</p>
-    <h1>Nowości sprzętowe</h1>
-    <p class="lead">Nowe drivery, żelaza, puttery, piłki i gadżety golfowe. Co wypuścili producenci, co zmieniają przepisy i czy warto.</p>
-    <PostList posts={posts} showKind={false} />
+  <section class="wrap section">
+    <div class="banner page-banner">
+      <Photo name="sprzet-torba" alt="Kije golfowe w torbie: drivery, hybryda i żelaza" eager sizes="(max-width: 1200px) 100vw, 1150px" />
+      <div class="inner">
+        <p class="kicker">Sprzęt</p>
+        <h1>Nowości sprzętowe</h1>
+        <p class="lead">Nowe drivery, żelaza, puttery, piłki i gadżety golfowe. Co wypuścili producenci, co zmieniają przepisy i czy warto.</p>
+      </div>
+    </div>
+    <div class="narrow"><PostList posts={posts} showKind={false} /></div>
   </section>
 </Base>
 
 <style>
-  .narrow { max-width: 860px; }
+  .narrow { max-width: 900px; margin-top: 24px; }
+  .page-banner { min-height: 300px; }
 </style>

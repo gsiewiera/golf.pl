@@ -1,0 +1,15 @@
+---
+// Zdjęcie z src/assets/photos/ w kilku rozmiarach (WebP).
+import { Image } from 'astro:assets';
+import { photo } from '../media';
+
+interface Props { name: string; alt: string; class?: string; eager?: boolean; widths?: number[]; sizes?: string }
+const { name, alt, class: cls, eager = false, widths = [400, 700, 1000, 1270], sizes = '(max-width: 860px) 100vw, 50vw' } = Astro.props;
+const src = photo(name);
+const ws = widths.filter((w) => w <= src.width);
+---
+<Image src={src} alt={alt} widths={ws} sizes={sizes} class:list={['photo', cls]} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+
+<style>
+  .photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+</style>

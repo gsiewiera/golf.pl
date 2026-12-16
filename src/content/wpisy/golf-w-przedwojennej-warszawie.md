@@ -2,6 +2,7 @@
 title: "Golf w przedwojennej Warszawie: od Bartyckiej do Powsina"
 description: "Pierwsze pole w stolicy powstało w 1928 r. Historia golfa w II RP i jego powrotu po 1989 roku."
 kind: ciekawostka
+image: pole-3
 date: 2026-12-15
 sources:
   - name: "Rzeczpospolita: Polskie dołki i strzały"

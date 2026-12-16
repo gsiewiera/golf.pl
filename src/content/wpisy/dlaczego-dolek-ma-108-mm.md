@@ -2,6 +2,7 @@
 title: "Dlaczego dołek golfowy ma 108 mm średnicy?"
 description: "Średnica 4,25 cala wzięła się z przypadkowego narzędzia ze Szkocji. Od 1891 r. jest standardem na całym świecie."
 kind: ciekawostka
+image: porady-krotka
 date: 2026-12-15
 sources:
   - name: "Golf Monthly: What size is the golf hole – and why?"

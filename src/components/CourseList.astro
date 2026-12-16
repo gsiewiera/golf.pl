@@ -1,23 +1,29 @@
 ---
 import { u } from '../url';
 import type { Course } from '../regions';
+import CourseBadge from './CourseBadge.astro';
 interface Props { courses: Course[]; showRegion?: boolean }
 const { courses, showRegion = true } = Astro.props;
 ---
 <div class="list">
   {courses.map((c) => (
     <a class="row" href={u(`/pola/${c.slug}/`)}>
-      {showRegion && <span class="kicker">{c.region}</span>}
-      <span class="name">{c.name}</span>
-      <span class="muted meta">{c.town ?? 'Lokalizacja do uzupełnienia'}{c.holes && ` · ${c.holes} dołków`}{c.par && ` · par ${c.par}`}</span>
+      <CourseBadge slug={c.slug} name={c.name} region={c.region} size={46} />
+      <span class="txt">
+        {showRegion && <span class="kicker">{c.region}</span>}
+        <span class="name">{c.name}</span>
+        <span class="muted meta">{c.town ?? 'Lokalizacja do uzupełnienia'}{c.holes && ` · ${c.holes} dołków`}{c.par && ` · par ${c.par}`}</span>
+      </span>
     </a>
   ))}
 </div>
 <style>
-  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); column-gap: 32px; }
-  .row { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-bottom: 1px solid var(--rule); padding: 16px 0; }
-  .row .kicker { margin: 0 0 4px; font-size: .72rem; }
-  .row .name { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; line-height: 1.15; }
-  .row:hover .name { color: var(--red-dark); }
-  .row .meta { font-size: .92rem; margin-top: 4px; }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin-top: 16px; }
+  .row { display: flex; gap: 14px; align-items: center; text-decoration: none; color: inherit; background: var(--white); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); transition: transform .15s; }
+  .row:hover { transform: translateY(-2px); color: inherit; }
+  .txt { display: flex; flex-direction: column; min-width: 0; }
+  .row .kicker { margin: 0 0 2px; font-size: .7rem; }
+  .row .name { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; line-height: 1.15; }
+  .row:hover .name { color: var(--green-700); }
+  .row .meta { font-size: .88rem; margin-top: 3px; }
 </style>

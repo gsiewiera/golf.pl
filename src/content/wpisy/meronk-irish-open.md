@@ -2,6 +2,7 @@
 title: "Adrian Meronk: pierwszy Polak ze zwycięstwem w DP World Tour"
 description: "3 lipca 2022 r. Meronk wygrał Horizon Irish Open i jako pierwszy Polak triumfował na głównym europejskim tourze."
 kind: ciekawostka
+image: news-links
 date: 2026-12-15
 sources:
   - name: "DP World Tour: Adrian Meronk makes history with Horizon Irish Open win"
