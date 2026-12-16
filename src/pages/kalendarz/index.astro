@@ -24,9 +24,9 @@ const jsonLd = {
 };
 ---
 <Base title={`Kalendarz turniejów golfowych ${calendar.season}`} description={`Terminy turniejów mistrzowskich Polskiego Związku Golfa na sezon ${calendar.season} oraz najważniejsze turnieje świata: majory i Ryder Cup.`} jsonLd={jsonLd}>
-  <section class="wrap section narrow">
+  <section class="wrap section">
     <div class="banner page-banner">
-      <Photo name="pole-5" alt="Green z bunkrami i golfistami widziany z drona" eager sizes="(max-width: 900px) 100vw, 860px" />
+      <Photo name="pole-5" alt="Green z bunkrami i golfistami widziany z drona" eager sizes="(max-width: 1200px) 100vw, 1160px" />
       <div class="inner">
         <p class="kicker">Turnieje</p>
         <h1>Kalendarz turniejów golfowych {calendar.season}</h1>
@@ -38,6 +38,7 @@ const jsonLd = {
       <li><span class="tag world">Świat</span> majory, Players, Ryder Cup</li>
     </ul>
 
+    <div class="months">
     {groups.map(([key, list]) => (
       <div class="month">
         <h2>{monthNames[Number(key.slice(5, 7)) - 1]} <span class="muted">{key.slice(0, 4)}</span></h2>
@@ -57,6 +58,7 @@ const jsonLd = {
         </ul>
       </div>
     ))}
+    </div>
 
     <div class="note">
       {calendar.notes.map((n) => <p>{n}</p>)}
@@ -66,13 +68,14 @@ const jsonLd = {
 </Base>
 
 <style>
-  .narrow { max-width: 900px; }
-  .page-banner { min-height: 300px; margin-bottom: 18px; }
+  .page-banner { min-height: 340px; margin-bottom: 18px; }
   .legend { list-style: none; padding: 0; margin: 8px 0 0; display: flex; gap: 8px 24px; flex-wrap: wrap; font-size: .9rem; color: var(--muted); }
   .tag { display: inline-block; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 2px 6px; margin-right: 8px; vertical-align: 3px; font-family: var(--sans); }
   .tag { border-radius: 999px; padding: 3px 9px; }
   .tag.pl { background: var(--green-700); color: var(--white); }
   .tag.world { background: var(--sky); color: var(--sky-700); }
+  .months { display: grid; grid-template-columns: 1fr; column-gap: 48px; }
+  @media (min-width: 960px) { .months { grid-template-columns: 1fr 1fr; } }
   .month { margin-top: 36px; }
   .month h2 { border-top: 3px solid var(--green-900); padding-top: 12px; margin: 0; font-size: 1.7rem; }
   .events { list-style: none; margin: 0; padding: 0; }
