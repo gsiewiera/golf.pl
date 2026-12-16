@@ -2,7 +2,8 @@
 title: "TaylorMade bez nowego drivera w 2027 roku"
 description: "Producent przechodzi na dwuletni cykl premier drewien. Qi4D zostaje flagowym driverem na kolejny sezon."
 kind: sprzet
-image: sprzet-torba
+image: sprzet-qi4d
+imageCredit: "Driver TaylorMade Qi4D. Fot. TaylorMade"
 date: 2026-05-15
 sources:
   - name: "Golf Digest: TaylorMade won't introduce a new driver in 2027"

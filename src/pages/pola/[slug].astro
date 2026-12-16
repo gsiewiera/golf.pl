@@ -30,7 +30,7 @@ const jsonLd = {
   <div class="wrap">
     <figure class="cover">
       <CourseArt slug={c.slug} name={c.name} region={c.region} eager sizes="(max-width: 1200px) 100vw, 1150px" />
-      {!realPhoto && <figcaption>Ilustracja. Zdjęcia pola dodamy wkrótce.</figcaption>}
+      <figcaption>{realPhoto ? `Fot. ${c.name}${site ? ` (${site})` : ''}` : 'Ilustracja. Zdjęcia pola dodamy wkrótce.'}</figcaption>
     </figure>
   </div>
   <div class="wrap layout">
