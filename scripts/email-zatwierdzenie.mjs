@@ -37,7 +37,13 @@ const plDate = (d) => {
 };
 
 const pr = gh(`repos/${REPO}/pulls/${number}`);
-const files = gh(`repos/${REPO}/pulls/${number}/files?per_page=100`);
+// Tylko treści i dane, tak jak w panelu (isApprovable w src/panel/app.ts). Kodu w mailu nie pokazujemy.
+const files = gh(`repos/${REPO}/pulls/${number}/files?per_page=100`)
+  .filter((f) => /^src\/content\/|^src\/assets\/|^src\/data\/[^/]+\.json$/.test(f.filename));
+if (!files.length) {
+  console.error(`PR #${number} nie zawiera treści do zatwierdzenia: maila nie wysyłamy.`);
+  process.exit(2);
+}
 const open = gh(`repos/${REPO}/pulls?state=open&per_page=100`).length;
 const link = `${PANEL}#pr-${number}`;
 
