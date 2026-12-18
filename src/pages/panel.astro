@@ -1,0 +1,172 @@
+---
+/**
+ * Panel zatwierdzania treści dla właściciela: /panel/ (w trybie testowym /test/panel/).
+ * Strona jest statyczna. Wszystko dzieje się w przeglądarce przez GitHub API, z tokenem
+ * właściciela zapisanym tylko w jego przeglądarce. Bez tokenu strona nic nie może zrobić.
+ * Każda paczka treści od agentów to pull request; „Zatwierdź” = scalenie do main = publikacja.
+ */
+import { u } from '../url';
+---
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Panel zatwierdzania · Golf.pl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap barrow">
+      <a class="logo" href={u('/')}>golf<em>.pl</em></a>
+      <span class="title">Panel zatwierdzania</span>
+      <span class="spacer"></span>
+      <span id="who" class="who"></span>
+      <button id="refresh" class="ghost" hidden>Odśwież</button>
+      <button id="logout" class="ghost" hidden>Wyloguj</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="login" class="login" hidden>
+      <h1>Treści czekające na Twoją akceptację</h1>
+      <p>Agenci przygotowują newsy, porady i zmiany w kalendarzu jako propozycje (pull requesty) w repozytorium.
+        Tutaj je czytasz, poprawiasz i jednym przyciskiem publikujesz albo odrzucasz.</p>
+      <p>Panel łączy się z GitHubem Twoim tokenem. Token zostaje tylko w tej przeglądarce.</p>
+      <ol>
+        <li>Otwórz <a id="tokenlink" target="_blank" rel="noopener">tworzenie tokenu na GitHubie</a>.</li>
+        <li>W „Repository access” wybierz <b>Only select repositories</b> i zaznacz <b>golf.pl</b>.</li>
+        <li>Uprawnienia: <b>Contents: Read and write</b> oraz <b>Pull requests: Read and write</b> (link ustawia je sam).</li>
+        <li>Kliknij „Generate token”, skopiuj go i wklej poniżej.</li>
+      </ol>
+      <form id="loginform">
+        <input id="token" type="password" placeholder="github_pat_…" autocomplete="off" required />
+        <button class="btn" type="submit">Zaloguj</button>
+      </form>
+      <p id="loginerr" class="err" hidden></p>
+    </section>
+
+    <section id="app" hidden>
+      <div id="status" class="status"></div>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <div id="approvebar" class="approvebar" hidden>
+    <div class="wrap barrow2">
+      <span class="hint">Zaznaczone trafią na stronę. Niezaznaczone poczekają.</span>
+      <button id="approve" class="btn big">Zatwierdź zaznaczone</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script>
+    import { start } from '../panel/app';
+    start();
+  </script>
+</body>
+</html>
+
+<style is:global>
+  :root {
+    --paper: #FAF8F2; --paper-2: #F2EEE2; --ink: #15201A; --ink-2: #33403A; --muted: #5B6660; --rule: #DCD6C6;
+    --green-900: #0E3B2C; --green-700: #1E5E43; --green-600: #2E7D4F; --green-100: #E3EFE2; --sand-2: #F5EEDB;
+    --red: #B3261E; --red-100: #FBE9E7; --amber-100: #FFF4D6;
+    --serif: Newsreader, Georgia, serif; --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.55; }
+  a { color: var(--green-700); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 18px; }
+  [hidden] { display: none !important; }
+  h1, h2, h3 { font-family: var(--serif); line-height: 1.12; }
+
+  .bar { background: var(--green-900); color: #E9F1EB; position: sticky; top: 0; z-index: 5; }
+  .barrow { display: flex; align-items: center; gap: 12px; min-height: 54px; flex-wrap: wrap; padding-top: 6px; padding-bottom: 6px; }
+  .logo { font-family: var(--serif); font-weight: 700; font-size: 1.6rem; color: #fff; text-decoration: none; letter-spacing: -1px; }
+  .logo em { font-style: normal; color: #8CC56E; }
+  .title { font-size: .8rem; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600; color: #CFE0D4; }
+  .spacer { flex: 1; }
+  .who { font-size: .85rem; color: #CFE0D4; }
+
+  button { font: inherit; cursor: pointer; }
+  .btn { background: var(--green-700); color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 600; }
+  .btn:hover { background: var(--green-900); }
+  .btn:disabled { opacity: .5; cursor: wait; }
+  .btn.red { background: var(--red); }
+  .btn.red:hover { background: #8E1D17; }
+  .btn.line { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+  .btn.line:hover { background: var(--paper-2); }
+  .btn.small { padding: 6px 12px; font-size: .85rem; }
+  .ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 6px 12px; font-size: .85rem; }
+  .ghost:hover { background: rgba(255,255,255,.1); }
+
+  .login { padding: 32px 0; }
+  .login h1 { font-size: 2.2rem; margin: 0 0 12px; }
+  .login ol { padding-left: 22px; }
+  .login li { margin: 6px 0; }
+  #loginform { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  #token { flex: 1; min-width: 240px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 10px; font: inherit; }
+  .err { color: var(--red); font-weight: 600; }
+
+  .status { padding: 22px 0 8px; color: var(--muted); }
+  .status h1 { color: var(--ink); font-size: 2rem; margin: 0 0 4px; }
+
+  .pr { background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(14,59,44,.06), 0 6px 20px rgba(14,59,44,.08); margin: 18px 0 28px; overflow: hidden; }
+  .pr-head { padding: 16px 20px; border-bottom: 1px solid var(--rule); background: var(--sand-2); }
+  .pr-head h2 { margin: 0 0 4px; font-size: 1.45rem; }
+  .meta { font-size: .85rem; color: var(--muted); }
+  .warn { background: var(--amber-100); padding: 8px 12px; border-radius: 8px; font-size: .9rem; margin-top: 8px; }
+  .pr-actions { display: flex; gap: 10px; flex-wrap: wrap; padding: 14px 20px; border-top: 1px solid var(--rule); background: var(--paper); align-items: center; }
+  .pr-actions .hint { font-size: .82rem; color: var(--muted); flex: 1; min-width: 200px; }
+
+  .item { padding: 18px 20px 22px; border-bottom: 1px solid var(--rule); }
+  .item:last-of-type { border-bottom: 0; }
+  .item.removed { opacity: .45; }
+  .kicker { color: var(--green-600); font-weight: 700; font-size: .75rem; text-transform: uppercase; letter-spacing: 1.2px; margin: 0 0 6px; }
+  .item h3 { margin: 0 0 6px; font-size: 1.6rem; }
+  .lead { font-family: var(--serif); font-size: 1.15rem; color: var(--ink-2); margin: 0 0 10px; }
+  .photo { display: block; width: 100%; max-height: 300px; object-fit: cover; border-radius: 10px; margin: 8px 0; background: var(--green-100); }
+  .photo-cap { font-size: .78rem; color: var(--muted); margin: -2px 0 10px; }
+  .body { font-family: var(--serif); font-size: 1.1rem; line-height: 1.6; }
+  .body h2 { font-size: 1.35rem; margin: 1.2em 0 .3em; }
+  .body blockquote { border-left: 4px solid #6FAE5C; margin: 1em 0; padding: 4px 16px; background: var(--green-100); }
+  .collapsed .body { max-height: 260px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .sources { font-size: .88rem; background: var(--paper); padding: 10px 14px; border-radius: 8px; margin-top: 12px; }
+  .sources ul { margin: 4px 0 0; padding-left: 18px; }
+  .item-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .path { font-family: ui-monospace, Menlo, monospace; font-size: .75rem; color: var(--muted); }
+  textarea.editor { width: 100%; min-height: 420px; font-family: ui-monospace, Menlo, monospace; font-size: .85rem; line-height: 1.5; padding: 12px; border: 1px solid var(--rule); border-radius: 10px; margin-top: 10px; }
+
+  .diff { font-family: ui-monospace, Menlo, monospace; font-size: .8rem; white-space: pre-wrap; word-break: break-word; background: var(--paper); border-radius: 8px; padding: 10px 12px; margin: 8px 0 0; max-height: 420px; overflow: auto; }
+  .diff .add { background: #E3F4E1; display: block; }
+  .diff .del { background: var(--red-100); display: block; }
+  .diff .hunk { color: var(--muted); display: block; }
+  details summary { cursor: pointer; font-weight: 600; }
+  .empty { text-align: center; padding: 60px 20px; color: var(--muted); font-family: var(--serif); font-size: 1.3rem; }
+  .done { padding: 16px 20px; font-weight: 600; }
+  .done.ok { color: var(--green-700); }
+  .done.no { color: var(--red); }
+
+
+  .item { display: flex; gap: 14px; }
+  .item-side { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 2px; }
+  .tick input { width: 26px; height: 26px; accent-color: var(--green-700); cursor: pointer; margin: 0; }
+  .trash { background: #fff; border: 1px solid var(--rule); border-radius: 10px; width: 36px; height: 36px; font-size: 1.05rem; line-height: 1; }
+  .trash:hover { background: var(--red-100); border-color: var(--red); }
+  .item-main { flex: 1; min-width: 0; }
+  .item.off .item-main { opacity: .45; }
+  .approvebar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--rule); box-shadow: 0 -6px 20px rgba(14,59,44,.1); z-index: 6; padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); }
+  .barrow2 { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .barrow2 .hint { font-size: .85rem; color: var(--muted); }
+  .btn.big { padding: 14px 26px; font-size: 1.05rem; }
+  @media (max-width: 600px) { .barrow2 .hint { display: none; } .btn.big { width: 100%; } }
+  #app { padding-bottom: 110px; }
+  .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: .9rem; z-index: 10; max-width: 90vw; }
+  .toast.bad { background: var(--red); }
+</style>
