@@ -62,7 +62,8 @@ Nic nie trafia na stronę bez zgody właściciela. Każda paczka treści od agen
 
 Właściciel zatwierdza w **panelu**: `www.golf.pl/test/panel/` (po starcie `www.golf.pl/panel/`,
 kod: `src/pages/panel.astro`, `src/panel/app.ts`). Panel pokazuje każdą zmianę (plik) z PR-a jako
-podgląd z checkboxem i koszem. Zaznaczone publikuje (cały PR: squash merge; część: commit na `main`),
+podgląd z checkboxem i koszem. W panelu są tylko treści i dane (`src/content/`, `src/assets/`,
+`src/data/*.json`); zmian w kodzie strony tam nie ma, te właściciel zatwierdza w wątku z Claude. Zaznaczone publikuje (cały PR: squash merge; część: commit na `main`),
 niezaznaczone zostają w PR-ze, kosz cofa zmianę na gałęzi PR-a. Pusty PR panel zamyka.
 
 **Mail po każdym PR.** Zaraz po otwarciu PR agent wysyła właścicielowi mail informacyjny:

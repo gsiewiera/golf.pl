@@ -176,6 +176,13 @@ function diffView(patch?: string) {
 
 const isContent = (f: string) => /^src\/content\/(wpisy|porady)\/[^/]+\.md$/.test(f);
 const isImage = (f: string) => /^src\/assets\/.+\.(jpe?g|png|webp|svg|gif)$/i.test(f);
+/**
+ * W panelu są tylko treści i dane: teksty, zdjęcia, kalendarz, pola, reklamy, oferty.
+ * Zmian w kodzie i konfiguracji strony (np. ten panel) tu nie ma: zatwierdza je właściciel
+ * bezpośrednio z Claude, w wątku, który je przygotował.
+ */
+export const isApprovable = (f: string) => isContent(f) || isImage(f) || /^src\/data\/[^/]+\.json$/.test(f);
+let hiddenCode: PR[] = [];
 
 const FILE_LABEL: Record<string, string> = {
   'src/data/calendar.json': 'Kalendarz turniejów',
@@ -191,6 +198,7 @@ let items: Item[] = [];
 
 async function loadAll() {
   items = [];
+  hiddenCode = [];
   $('status').replaceChildren(h('p', {}, 'Wczytuję propozycje…'));
   $('list').replaceChildren();
   $('approvebar').hidden = true;
@@ -211,6 +219,13 @@ async function loadAll() {
     boxes[i].querySelector('.meta')!.textContent = `Nie udało się wczytać: ${e.message}`;
   })));
   renderStatus(items.length);
+  if (!items.length) $('list').prepend(h('p', { class: 'empty' }, 'Nic nie czeka na akceptację. ⛳'));
+  if (hiddenCode.length) {
+    $('list').append(h('p', { class: 'meta codenote' },
+      `Pominięte zmiany w kodzie strony (${hiddenCode.length}): `,
+      ...hiddenCode.flatMap((pr, k) => [k ? ', ' : '', h('a', { href: pr.html_url, target: '_blank', rel: 'noopener' }, pr.title)]),
+      '. Tych nie zatwierdzasz tutaj.'));
+  }
   updateBar();
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
@@ -232,10 +247,16 @@ function updateBar() {
 }
 
 async function renderPR(pr0: PR, box: HTMLElement) {
-  const [pr, files] = await Promise.all([
+  const [pr, allFiles] = await Promise.all([
     gh<PR>(repo(`/pulls/${pr0.number}`)),
     gh<PRFile[]>(repo(`/pulls/${pr0.number}/files?per_page=100`)),
   ]);
+  const files = allFiles.filter((f) => isApprovable(f.filename));
+  if (allFiles.length && !files.length) {
+    hiddenCode.push(pr);
+    box.remove();
+    return;
+  }
   const head = h('div', { class: 'pr-head' },
     h('h2', {}, pr.title),
     h('p', { class: 'meta' }, `Propozycja #${pr.number} · ${plDate(pr.created_at)} · `,
