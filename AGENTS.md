@@ -18,5 +18,4 @@ Cały portal jest budowany pod `/test/` (`www.golf.pl/test/`, z `noindex`). Stro
 plansza „Strona w budowie” z katalogu `landing/`, kopiowana do `dist/` przez `npm run build`.
 Start portalu: w `astro.config.mjs` ustaw domyślny `BASE_PATH` na `/`, a z `package.json` usuń kopiowanie `landing/`.
 W `scripts/email-zatwierdzenie.mjs` zmień domyślny `PANEL_URL` na `https://www.golf.pl/panel/`.
-W `scripts/email-zatwierdzenie.mjs` zmień domyślny `PANEL_URL` na `https://www.golf.pl/panel/`.
 Nie rób tego bez zgody właściciela.
