@@ -12,5 +12,6 @@ export default defineConfig({
   base,
   outDir: base === '/' ? './dist' : `./dist${base}`,
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  // Panel zatwierdzania treści (src/pages/panel.astro) nie trafia do mapy strony.
+  integrations: [sitemap({ filter: (page) => !page.includes('/panel/') })],
 });

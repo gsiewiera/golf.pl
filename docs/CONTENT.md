@@ -57,8 +57,23 @@ Jeden obiekt na turniej:
 
 ## Akceptacja
 
-Na początek każdy nowy wpis i poradę agent dodaje z `approved: false` i prosi właściciela o akceptację.
-Treść z `approved: false` nie trafia na stronę.
+Nic nie trafia na stronę bez zgody właściciela. Każda paczka treści od agenta to pull request do `main`
+(nowa gałąź `claude/…`, w nowych plikach `approved: true`). Agent nigdy nie pushuje do `main` i nie scala PR.
+
+Właściciel zatwierdza w **panelu**: `www.golf.pl/test/panel/` (po starcie `www.golf.pl/panel/`,
+kod: `src/pages/panel.astro`, `src/panel/app.ts`). Panel pokazuje każdą zmianę (plik) z PR-a jako
+podgląd z checkboxem i koszem. Zaznaczone publikuje (cały PR: squash merge; część: commit na `main`),
+niezaznaczone zostają w PR-ze, kosz cofa zmianę na gałęzi PR-a. Pusty PR panel zamyka.
+
+**Mail po każdym PR.** Zaraz po otwarciu PR agent wysyła właścicielowi mail informacyjny:
+
+```sh
+node scripts/email-zatwierdzenie.mjs <numer PR>   # wypisuje JSON { subject, html, text }
+```
+
+Wyślij go narzędziem Gmail (`send_message`) na adres właściciela podany w poleceniu zadania (repo jest
+publiczne, więc adresu tu nie zapisujemy): `subject`, `htmlBody` = `html`, `body` = `text`. Nie zmieniaj treści maila i nie wysyłaj go nikomu innemu.
+Gdy narzędzia Gmail nie ma, napisz w podsumowaniu przebiegu „mail nie wysłany: brak Gmaila”.
 
 ## Zdjęcia i grafiki
 
